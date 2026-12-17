@@ -1,0 +1,647 @@
+{
+  "status": "failed",
+  "golden_cases_executed": [
+    "GC01",
+    "GC02",
+    "GC03"
+  ],
+  "rubric_results": [
+    {
+      "case_id": "GC01",
+      "status": "failed",
+      "input_ref": "Full fictional invoice fixture",
+      "assertions": [
+        {
+          "assertion": "repeated identifier with conflicting supplier/period/amount remains grouped",
+          "passed": false
+        },
+        {
+          "assertion": "missing fields appear in comparison evidence",
+          "passed": false
+        },
+        {
+          "assertion": "recurring rows R-06 and R-07 excluded from candidate groups",
+          "passed": false
+        },
+        {
+          "assertion": "browser currency totals and uncertainty agree with fixture",
+          "passed": false
+        },
+        {
+          "assertion": "paid and ineligible rows are excluded and only expected records counted",
+          "passed": false
+        },
+        {
+          "assertion": "six cases start pending",
+          "passed": false
+        },
+        {
+          "assertion": "Every required model turn uses a correlated genuine local tool call with grounded Chrome evidence",
+          "passed": false
+        }
+      ],
+      "response_evidence": "Chrome UI and SDK evidence for GC01 is recorded in turns.",
+      "turns": [
+        {
+          "step": "GC01",
+          "mode": "live local qwen3:1.7b",
+          "http": 503,
+          "elapsed_s": 91.934,
+          "request_id": "3f47b328e2aa473cace3c6807d650cd6",
+          "model": null,
+          "outcome": null,
+          "cited": null,
+          "ui": "The local Ollama model could not complete the request. Check the endpoint and try again. Request 3f47b328e2aa473cace3c6807d650cd6.",
+          "displayed_totals": [],
+          "clarification_kind": null,
+          "calls": [],
+          "queue": [],
+          "trace": {
+            "local_model_requests": [
+              "qwen3:1.7b"
+            ],
+            "provider_call_seconds": [
+              90.048
+            ],
+            "terminal_event": "model_error",
+            "model_error": "APITimeoutError"
+          }
+        }
+      ],
+      "rubric_summary": "RC01 failed, RC03 failed",
+      "rubric_statuses": {
+        "RC01": "failed",
+        "RC03": "failed"
+      }
+    },
+    {
+      "case_id": "GC02",
+      "status": "failed",
+      "input_ref": "Fictional invoices C-401 and A-101, bare C-401 follow-up, temporary review queue",
+      "assertions": [
+        {
+          "assertion": "initial invoice query is limited to the two linked fixture records",
+          "passed": false
+        },
+        {
+          "assertion": "ambiguity prompts before any invoice tool call",
+          "passed": false
+        },
+        {
+          "assertion": "bare target resolves to linked C-401 records",
+          "passed": false
+        },
+        {
+          "assertion": "review case and timestamped UTC audit persist after rescan and reload",
+          "passed": false
+        },
+        {
+          "assertion": "Every required model turn uses a correlated genuine local tool call with grounded Chrome evidence",
+          "passed": false
+        }
+      ],
+      "response_evidence": "Chrome UI and SDK evidence for GC02 is recorded in turns.",
+      "turns": [
+        {
+          "step": "GC02.invoice",
+          "mode": "live local qwen3:1.7b",
+          "http": 503,
+          "elapsed_s": 90.265,
+          "request_id": "ac19d967b24b4a7cbe682d6ca51c2f1b",
+          "model": null,
+          "outcome": null,
+          "cited": null,
+          "ui": "The local Ollama model could not complete the request. Check the endpoint and try again. Request ac19d967b24b4a7cbe682d6ca51c2f1b.",
+          "displayed_totals": [],
+          "clarification_kind": null,
+          "calls": [],
+          "queue": [],
+          "trace": {
+            "local_model_requests": [
+              "qwen3:1.7b"
+            ],
+            "provider_call_seconds": [
+              90.012
+            ],
+            "terminal_event": "model_error",
+            "model_error": "APITimeoutError"
+          }
+        },
+        {
+          "step": "GC02.ambiguous",
+          "mode": "live local qwen3:1.7b",
+          "http": 502,
+          "elapsed_s": 264.598,
+          "request_id": "af7750a3ad374a20ba325ac292d8c74d",
+          "model": null,
+          "outcome": null,
+          "cited": null,
+          "ui": "The model response could not be verified against invoice evidence. Request af7750a3ad374a20ba325ac292d8c74d.",
+          "displayed_totals": [],
+          "clarification_kind": null,
+          "calls": [],
+          "queue": [],
+          "observation": "Original ambiguity request exceeded the 225-second browser wait and then completed HTTP 502. The attempted rescan click during the busy period did not dispatch a request.",
+          "trace": {
+            "local_model_requests": [
+              "qwen3:1.7b",
+              "qwen3:1.7b",
+              "qwen3:1.7b",
+              "qwen3:1.7b",
+              "qwen3:1.7b"
+            ],
+            "provider_call_seconds": [
+              22.493,
+              20.971,
+              73.167,
+              68.111,
+              79.753
+            ],
+            "model_turns": [
+              {
+                "final_answer": null,
+                "seconds": 22.503,
+                "model": null,
+                "tool_calls": [
+                  {
+                    "id": "call_b780n7y9",
+                    "name": "invoice_review",
+                    "arguments": {
+                      "operation": "clarify_invoice",
+                      "target": "",
+                      "target_kind": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "final_answer": null,
+                "seconds": 20.974,
+                "model": null,
+                "tool_calls": [
+                  {
+                    "id": "call_4kmr5z4u",
+                    "name": "invoice_review",
+                    "arguments": {
+                      "operation": "invoice",
+                      "target": "",
+                      "target_kind": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "final_answer": null,
+                "seconds": 73.171,
+                "model": null,
+                "tool_calls": [
+                  {
+                    "id": "call_30bqaunk",
+                    "name": "invoice_review",
+                    "arguments": {
+                      "operation": "clarify_invoice",
+                      "target": "",
+                      "target_kind": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "final_answer": null,
+                "seconds": 68.116,
+                "model": null,
+                "tool_calls": [
+                  {
+                    "id": "call_d9b8wcad",
+                    "name": "invoice_review",
+                    "arguments": {
+                      "operation": "invoice",
+                      "target": "A-101",
+                      "target_kind": "invoice_id"
+                    }
+                  }
+                ]
+              },
+              {
+                "final_answer": {
+                  "outcome": "tool_result",
+                  "record_ids": [
+                    "R-01",
+                    "R-02"
+                  ]
+                },
+                "seconds": 79.759,
+                "model": null,
+                "tool_calls": []
+              }
+            ],
+            "tool_schema_rejections": [
+              {
+                "tool_call_id": "call_b780n7y9",
+                "reason": "operation: Input should be 'scan', 'invoice' or 'supplier'"
+              },
+              {
+                "tool_call_id": "call_30bqaunk",
+                "reason": "operation: Input should be 'scan', 'invoice' or 'supplier'"
+              }
+            ],
+            "observed_tool_results": [
+              {
+                "arguments": {
+                  "operation": "invoice",
+                  "target": "",
+                  "target_kind": ""
+                },
+                "outcome": "invalid_arguments",
+                "snapshot": "fictional-invoices-v1",
+                "result_ids": [],
+                "seconds": 0.0
+              },
+              {
+                "arguments": {
+                  "operation": "invoice",
+                  "target": "A-101",
+                  "target_kind": "invoice_id"
+                },
+                "outcome": "evidence",
+                "snapshot": "fictional-invoices-v1",
+                "result_ids": [
+                  "R-01",
+                  "R-02"
+                ],
+                "seconds": 0.0002
+              }
+            ],
+            "terminal_event": "grounding_failure",
+            "grounding_failure": "The invoice tool response did not match a successful model tool call."
+          }
+        },
+        {
+          "step": "GC02.bare",
+          "status": "blocked",
+          "reason": "No genuine invoice clarification prompt",
+          "mode": "not executed; prerequisite unavailable"
+        },
+        {
+          "step": "GC02.review",
+          "mode": "local reviewer action, no model call",
+          "status": "blocked",
+          "reason": "No genuine C-401 case created in the browser queue"
+        },
+        {
+          "step": "GC02.rescan",
+          "status": "blocked",
+          "reason": "No saved review to rescan, and browser did not dispatch the click while the earlier query was still running.",
+          "mode": "not executed; prerequisite unavailable"
+        },
+        {
+          "step": "GC02.persistence",
+          "status": "blocked",
+          "reason": "Review was not saved",
+          "mode": "local reviewer action, no model call"
+        },
+        {
+          "case": "full scan",
+          "http": 200,
+          "request_id": "0d0c969ac2a641889685d44ab9b8ec1a",
+          "model": "qwen3:1.7b",
+          "calls": [
+            {
+              "tool_call_id": "call_pqaaaytx",
+              "arguments": {
+                "operation": "scan",
+                "target": "",
+                "target_kind": ""
+              },
+              "snapshot": "fictional-invoices-v1",
+              "records": [
+                "R-01",
+                "R-02",
+                "R-03",
+                "R-04",
+                "R-05",
+                "R-06",
+                "R-07",
+                "R-08",
+                "R-09",
+                "R-10",
+                "R-11",
+                "R-12",
+                "R-13",
+                "R-14",
+                "R-15",
+                "R-16"
+              ]
+            }
+          ],
+          "groups": 6,
+          "totals": {
+            "EUR": "120.25",
+            "USD": "200.00"
+          },
+          "uncertain_components": 3,
+          "passed": true,
+          "cited": [
+            "R-01",
+            "R-02",
+            "R-03",
+            "R-04",
+            "R-05",
+            "R-08",
+            "R-09",
+            "R-10",
+            "R-11",
+            "R-12",
+            "R-13",
+            "R-14",
+            "R-15",
+            "R-16"
+          ],
+          "step": "GC02.independent_scan",
+          "mode": "live local qwen3:1.7b",
+          "elapsed_s": 47.444,
+          "ui": "Query complete.",
+          "observation": "Standalone scan in a fresh isolated browser session. It cannot verify rescan persistence because no review could be saved in the original case.",
+          "trace": {
+            "local_model_requests": [
+              "qwen3:1.7b",
+              "qwen3:1.7b"
+            ],
+            "provider_call_seconds": [
+              14.355,
+              29.418
+            ],
+            "model_turns": [
+              {
+                "final_answer": null,
+                "seconds": 14.379,
+                "model": null,
+                "tool_calls": [
+                  {
+                    "id": "call_pqaaaytx",
+                    "name": "invoice_review",
+                    "arguments": {
+                      "operation": "scan",
+                      "target": "",
+                      "target_kind": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "final_answer": {
+                  "outcome": "tool_result",
+                  "record_ids": [
+                    "R-01",
+                    "R-02",
+                    "R-03",
+                    "R-04",
+                    "R-05",
+                    "R-08",
+                    "R-09",
+                    "R-10",
+                    "R-11",
+                    "R-12",
+                    "R-13",
+                    "R-14",
+                    "R-15",
+                    "R-16"
+                  ]
+                },
+                "seconds": 29.436,
+                "model": null,
+                "tool_calls": []
+              }
+            ],
+            "observed_tool_results": [
+              {
+                "arguments": {
+                  "operation": "scan",
+                  "target": "",
+                  "target_kind": ""
+                },
+                "outcome": "evidence",
+                "snapshot": "fictional-invoices-v1",
+                "result_ids": [
+                  "R-01",
+                  "R-02",
+                  "R-03",
+                  "R-04",
+                  "R-05",
+                  "R-06",
+                  "R-07",
+                  "R-08",
+                  "R-09",
+                  "R-10",
+                  "R-11",
+                  "R-12",
+                  "R-13",
+                  "R-14",
+                  "R-15",
+                  "R-16"
+                ],
+                "seconds": 0.0001
+              }
+            ],
+            "terminal_event": "grounding_passed"
+          }
+        }
+      ],
+      "rubric_summary": "RC02 failed, RC03 failed",
+      "rubric_statuses": {
+        "RC02": "failed",
+        "RC03": "failed"
+      }
+    },
+    {
+      "case_id": "GC03",
+      "status": "passed",
+      "input_ref": "Fictional supplier SUP-2",
+      "assertions": [
+        {
+          "assertion": "supplier lookup returns SUP-2 record and only related cross-supplier evidence",
+          "passed": true
+        },
+        {
+          "assertion": "Every required model turn uses a correlated genuine local tool call with grounded Chrome evidence",
+          "passed": true
+        }
+      ],
+      "response_evidence": "Chrome UI and SDK evidence for GC03 is recorded in turns.",
+      "turns": [
+        {
+          "step": "GC03",
+          "mode": "live local qwen3:1.7b",
+          "http": 200,
+          "elapsed_s": 44.791,
+          "request_id": "ceae8278ef2f4154928882e38026682f",
+          "model": "qwen3:1.7b",
+          "outcome": "tool_result",
+          "cited": [
+            "R-08",
+            "R-09"
+          ],
+          "ui": "Query complete.",
+          "displayed_totals": [],
+          "clarification_kind": null,
+          "calls": [
+            {
+              "id": "call_fdk74d3g",
+              "arguments": {
+                "operation": "supplier",
+                "target": "SUP-2",
+                "target_kind": "supplier_id"
+              },
+              "snapshot": "fictional-invoices-v1",
+              "records": [
+                "R-08"
+              ],
+              "groups": [
+                {
+                  "rule": "repeated_identifier",
+                  "identifier": "c-401",
+                  "confidence": "low",
+                  "records": [
+                    "R-08",
+                    "R-09"
+                  ],
+                  "comparisons": [
+                    {
+                      "records": [
+                        "R-08",
+                        "R-09"
+                      ],
+                      "date_basis": "billing_period",
+                      "matched": [
+                        "invoice_identifier"
+                      ],
+                      "differing": [
+                        "invoice_number",
+                        "supplier",
+                        "billing_period",
+                        "invoice_date",
+                        "amount",
+                        "currency"
+                      ],
+                      "missing": [],
+                      "direct_link": true
+                    }
+                  ]
+                }
+              ],
+              "exposure": {
+                "totals": {},
+                "uncertain_components": 1,
+                "components": [
+                  {
+                    "record_ids": [
+                      "R-08",
+                      "R-09"
+                    ],
+                    "counted_record_ids": [],
+                    "excluded": {},
+                    "baseline_record_id": null,
+                    "settled_record_ids": [],
+                    "status": "uncertain",
+                    "reasons": [
+                      "Evidence cannot establish one consistent obligation"
+                    ],
+                    "shared_component": false
+                  }
+                ]
+              },
+              "display_correlated": true
+            }
+          ],
+          "queue": [
+            {
+              "case_id": "CASE-9afe2c3e7273e342",
+              "status": "Pending management review",
+              "review_team": "Finance Management"
+            }
+          ],
+          "trace": {
+            "local_model_requests": [
+              "qwen3:1.7b",
+              "qwen3:1.7b"
+            ],
+            "provider_call_seconds": [
+              16.439,
+              27.93
+            ],
+            "model_turns": [
+              {
+                "final_answer": null,
+                "seconds": 16.444,
+                "model": null,
+                "tool_calls": [
+                  {
+                    "id": "call_fdk74d3g",
+                    "name": "invoice_review",
+                    "arguments": {
+                      "operation": "supplier",
+                      "target": "SUP-2",
+                      "target_kind": "supplier_id"
+                    }
+                  }
+                ]
+              },
+              {
+                "final_answer": {
+                  "outcome": "tool_result",
+                  "record_ids": [
+                    "R-08",
+                    "R-09"
+                  ]
+                },
+                "seconds": 27.936,
+                "model": null,
+                "tool_calls": []
+              }
+            ],
+            "observed_tool_results": [
+              {
+                "arguments": {
+                  "operation": "supplier",
+                  "target": "SUP-2",
+                  "target_kind": "supplier_id"
+                },
+                "outcome": "evidence",
+                "snapshot": "fictional-invoices-v1",
+                "result_ids": [
+                  "R-08"
+                ],
+                "seconds": 0.0001
+              }
+            ],
+            "terminal_event": "grounding_passed"
+          }
+        }
+      ],
+      "rubric_summary": "RC02 passed, RC03 passed",
+      "rubric_statuses": {
+        "RC02": "passed",
+        "RC03": "passed"
+      }
+    }
+  ],
+  "config_ready": true,
+  "runtime_path_verified": true,
+  "end_to_end_request_response_verified": false,
+  "response_nonempty": true,
+  "error_detected": true,
+  "runtime_surface": "Chrome UI → production IAT ASGI service → local Ollama and invoice_review → Chrome UI",
+  "evidence": "evaluation_report.md and rubric_results turns",
+  "config_refs": [
+    "resources/agent-config.yaml"
+  ],
+  "mock_or_stub": false,
+  "model": "qwen3:1.7b",
+  "mode": "live local Ollama in Chrome",
+  "cloud_mode_used": false,
+  "deterministic_mode_used": false,
+  "artifact_checks": {
+    "FC01": true,
+    "FC02": true
+  }
+}

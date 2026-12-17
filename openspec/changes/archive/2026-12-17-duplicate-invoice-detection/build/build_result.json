@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "task_results": [
+    {
+      "task_id": "task_001",
+      "status": "completed",
+      "evidence": {
+        "files": [
+          "resources/fixtures/invoices.json",
+          "services/invoices.py",
+          "tests/test_invoices.py"
+        ],
+        "summary": "Poetry unittest discovery for test_invoices.py passed 5 tests for scoping, overlap, conflicts, exact matching and exposure totals.",
+        "progress": "build/progress_log.md"
+      },
+      "evidence_artifacts": [
+        "resources/fixtures/invoices.json",
+        "services/invoices.py",
+        "tests/test_invoices.py"
+      ]
+    },
+    {
+      "task_id": "task_002",
+      "status": "completed",
+      "evidence": {
+        "files": [
+          "services/review_queue.py",
+          "tests/test_review_queue.py"
+        ],
+        "summary": "Poetry unittest discovery for test_review_queue.py passed 2 tests for case reuse, review history, UTC records and stale revision protection.",
+        "progress": "build/progress_log.md"
+      },
+      "evidence_artifacts": [
+        "services/review_queue.py",
+        "tests/test_review_queue.py"
+      ]
+    },
+    {
+      "task_id": "task_003",
+      "status": "completed",
+      "evidence": {
+        "summary": "Poetry lock check passed, IAT Agent SDK 3.1.0 and the existing compatibility client initialized, and pre/post SHA-256 digests for both dependency files matched.",
+        "progress": "build/progress_log.md"
+      },
+      "evidence_artifacts": [
+        "pyproject.toml",
+        "poetry.lock"
+      ]
+    },
+    {
+      "task_id": "task_004",
+      "status": "completed",
+      "evidence_artifacts": [
+        "resources/agent-config.yaml",
+        "app_agents/lambdas/invoice_review.py",
+        "tests/test_agent_config.py"
+      ],
+      "evidence": {
+        "summary": "Scan, invoice, and supplier share strict tool-free finalization. Genuine comparison evidence must cover the complete named invoice scope, and non-invoice and unrelated evidence are rejected. All 24 offline tests and the Poetry lock check passed.",
+        "progress": "build/progress_log.md"
+      }
+    },
+    {
+      "task_id": "task_005",
+      "status": "completed",
+      "evidence": {
+        "summary": "All 15 offline tests passed after the loopback compatibility revision, including five API tests. Earlier Chrome checks exercised the offline browser and queue.",
+        "progress": "build/progress_log.md"
+      },
+      "evidence_artifacts": [
+        "services/app.py",
+        "services/static/index.html",
+        "services/static/app.js",
+        "services/static/styles.css",
+        "tests/test_app.py",
+        "openspec/changes/duplicate-invoice-detection/build/artifacts/browser-checks.md"
+      ]
+    },
+    {
+      "task_id": "task_006",
+      "status": "completed",
+      "evidence_artifacts": [
+        "README.md",
+        "openspec/changes/duplicate-invoice-detection/build/artifacts/browser-checks.md",
+        "openspec/changes/duplicate-invoice-detection/build/artifacts/live-loopback-browser.md",
+        "openspec/changes/duplicate-invoice-detection/build/artifacts/full-scan-diagnosis.md",
+        "openspec/changes/duplicate-invoice-detection/build/artifacts/full-scan-baseline.jsonl",
+        "openspec/changes/duplicate-invoice-detection/build/artifacts/full-scan-baseline-extended.jsonl",
+        "openspec/changes/duplicate-invoice-detection/build/artifacts/full-scan-invalid-arguments.jsonl",
+        "openspec/changes/duplicate-invoice-detection/build/artifacts/full-scan-fixed.jsonl",
+        "openspec/changes/duplicate-invoice-detection/build/artifacts/clarification-grounded.jsonl",
+        "openspec/changes/duplicate-invoice-detection/build/artifacts/review-rescan.md",
+        "openspec/changes/duplicate-invoice-detection/build/artifacts/review-rescan-initial-failure.jsonl",
+        "openspec/changes/duplicate-invoice-detection/build/artifacts/review-rescan-retry-failure.jsonl",
+        "openspec/changes/duplicate-invoice-detection/build/artifacts/lookup-reruns.md",
+        "openspec/changes/duplicate-invoice-detection/build/artifacts/lookup-reruns.jsonl",
+        "openspec/changes/duplicate-invoice-detection/build/artifacts/review-rescan-repaired.md",
+        "openspec/changes/duplicate-invoice-detection/build/artifacts/review-rescan-repaired.jsonl",
+        "openspec/changes/duplicate-invoice-detection/build/artifacts/gc01-gc02-revision.md",
+        "openspec/changes/duplicate-invoice-detection/build/artifacts/gc01-gc02-timing-baseline.jsonl",
+        "openspec/changes/duplicate-invoice-detection/build/artifacts/gc01-gc02-first-revision-trace.jsonl",
+        "openspec/changes/duplicate-invoice-detection/build/artifacts/gc01-gc02-browser-result.json",
+        "openspec/changes/duplicate-invoice-detection/build/artifacts/gc01-gc02-browser-trace.jsonl",
+        "openspec/changes/duplicate-invoice-detection/build/artifacts/common-finalization.md",
+        "openspec/changes/duplicate-invoice-detection/build/artifacts/common-finalization-focused-gc03-trace.jsonl",
+        "openspec/changes/duplicate-invoice-detection/build/artifacts/common-finalization-golden-result.json",
+        "openspec/changes/duplicate-invoice-detection/build/artifacts/common-finalization-golden-trace.jsonl",
+        "openspec/changes/duplicate-invoice-detection/build/artifacts/common-finalization-final-focused-gc03-trace.jsonl",
+        "openspec/changes/duplicate-invoice-detection/build/artifacts/common-finalization-final-golden-result.json",
+        "openspec/changes/duplicate-invoice-detection/build/artifacts/common-finalization-final-golden-trace.jsonl"
+      ],
+      "evidence": {
+        "summary": "Focused GC03 passed again after the comparison guard. All three golden cases replayed in Chrome on identical final product hashes, including real no-tool clarification, grounded follow-up, review, live rescan, and audit persistence.",
+        "progress": "build/progress_log.md",
+        "model": "qwen3:1.7b",
+        "transport": "http://127.0.0.1:11434/v1",
+        "offline_tests_passed": 24,
+        "live_browser_queries": {
+          "full_scan": {
+            "request_id": "2565b3cf570746d8bbdf260e88931066",
+            "tool_call_id": "call_143ynlgm",
+            "elapsed_s": 67.044,
+            "groups": 6,
+            "exposure": {
+              "EUR": "120.25",
+              "USD": "200.00"
+            },
+            "uncertain_components": 3,
+            "trace": "build/artifacts/full-scan-fixed.jsonl"
+          },
+          "invoice_lookup": {
+            "request_id": "103825e3baa24eaebb9f99284eee53a9",
+            "tool_call_id": "call_jhb9sd10"
+          },
+          "supplier_lookup": {
+            "request_id": "190ff4cb49d649d18e0b3f92cd237b20",
+            "tool_call_id": "call_h21iidjv"
+          },
+          "clarification_followup": {
+            "request_id": "4d5c94bfb772453ca09680166e9fab0e",
+            "tool_call_id": "call_sjkbqn2z",
+            "trace": "build/artifacts/clarification-grounded.jsonl"
+          }
+        },
+        "live_lookup_rechecks": {
+          "status": "passed",
+          "trace": "build/artifacts/lookup-reruns.jsonl",
+          "invoice": {
+            "request_id": "6232d65b4e434817a03585a0033349e8",
+            "tool_call_id": "call_sn6oz1gx",
+            "elapsed_s": 85.913
+          },
+          "supplier": {
+            "request_id": "1eabc9ba7da745e19c67a6bfbc61c627",
+            "tool_call_id": "call_dveawbzc",
+            "elapsed_s": 110.305
+          },
+          "snapshot": "fictional-invoices-v1",
+          "cited_record_ids": [
+            "R-08",
+            "R-09"
+          ]
+        },
+        "historical_validation_preflight": {
+          "status": "blocked_at_build_gate",
+          "command": "python3 .agents/skills/nitro-for-agent-workflow/scripts/validate-change.py duplicate-invoice-detection",
+          "exit_code": 1,
+          "error": "build/blockers.md reports active blockers: task_006",
+          "criteria": [
+            {
+              "proposal_criterion": 1,
+              "status": "failed_on_fresh_runs",
+              "evidence": "build/artifacts/review-rescan.md",
+              "details": "Both fresh scans returned HTTP 502 before showing grouped scan evidence. The recorded prior scan remains valid historical evidence."
+            },
+            {
+              "proposal_criterion": 3,
+              "status": "incomplete",
+              "evidence": "build/artifacts/review-rescan.md",
+              "details": "The live review and rescan sequence could not start after the scan failures."
+            },
+            {
+              "proposal_criterion": 4,
+              "status": "partially_verified",
+              "evidence": "build/artifacts/full-scan-diagnosis.md",
+              "details": "Actual scan tool invocation was observed in both new attempts, but neither produced a grounded browser response. Prior scan, invoice, supplier and clarification proof is preserved."
+            }
+          ]
+        },
+        "historical_review_rescan": {
+          "status": "blocked",
+          "report": "build/artifacts/review-rescan.md",
+          "attempts": [
+            {
+              "request_id": "8bfc96510dd34d02b08ef5bef5080c06",
+              "http_status": 502,
+              "failure": "Invalid extra invoice-tool operation tool_result"
+            },
+            {
+              "request_id": "8cdf072cbf1b4f299d102aa637287044",
+              "http_status": 502,
+              "failure": "Final outcome evidence, expected tool_result"
+            }
+          ]
+        },
+        "review_rescan": {
+          "status": "passed",
+          "report": "build/artifacts/review-rescan-repaired.md",
+          "case_id": "CASE-9afe2c3e7273e342",
+          "case_count": 6,
+          "review_status": "Under review",
+          "review_team": "Finance Management",
+          "audit_timestamp": "2026-12-17T07:09:00+00:00",
+          "note": "Fictional Validation review",
+          "scan_request_id": "8ae01abaf26d45bc928fbe6aba274590",
+          "scan_tool_call_id": "call_5h571qba",
+          "rescan_request_id": "da8c2d7b62514ef29c1595c5e353c422",
+          "rescan_tool_call_id": "call_c56mhnye"
+        },
+        "gc01_gc02_revision": {
+          "status": "passed",
+          "evidence": "build/artifacts/gc01-gc02-revision.md",
+          "result": "build/artifacts/gc01-gc02-browser-result.json",
+          "trace": "build/artifacts/gc01-gc02-browser-trace.jsonl",
+          "requests": {
+            "GC01": {
+              "request_id": "2dda9640207b47bab0804c80adbee197",
+              "elapsed_s": 13.929,
+              "tool_calls": [
+                "call_niy6bm4n"
+              ]
+            },
+            "GC02.invoice": {
+              "request_id": "fa98f5af2b6e4415a76eb34ee9c1b7c4",
+              "elapsed_s": 4.557,
+              "tool_calls": [
+                "call_1txmwoer"
+              ]
+            },
+            "GC02.ambiguous": {
+              "request_id": "e346335a76474505939284f9f8886151",
+              "elapsed_s": 1.267,
+              "tool_calls": []
+            },
+            "GC02.bare": {
+              "request_id": "c71bc375e0c24576b6a120126c407bd6",
+              "elapsed_s": 5.067,
+              "tool_calls": [
+                "call_p0cfww3d"
+              ]
+            },
+            "GC02.rescan": {
+              "request_id": "3b79f22573304ad3abf8a9195ecbc628",
+              "elapsed_s": 6.124,
+              "tool_calls": [
+                "call_h2od6ndo"
+              ]
+            }
+          },
+          "case_id": "CASE-9afe2c3e7273e342",
+          "audit_timestamp": "2026-12-17T07:45:59+00:00",
+          "gc03_prior_evaluation_pass": "workspace/pre-gc01-gc02-revision/validation/evaluation_report.md"
+        },
+        "historical_supplier_revision_required": {
+          "source": "validation/evaluation_result.json",
+          "case_id": "GC03",
+          "route_to": "build",
+          "criteria": [
+            "RC02",
+            "RC03"
+          ],
+          "request_id": "27bff78adeca4f5ea761420347644933",
+          "tool_call_id": "call_ztiao32g",
+          "blocker": "build/blockers.md"
+        },
+        "common_finalization": {
+          "status": "passed",
+          "report": "build/artifacts/common-finalization.md",
+          "focused_request": "e0af026bf4b3458190912248234e3314",
+          "same_build_hashes": true,
+          "golden_result": "build/artifacts/common-finalization-golden-result.json",
+          "golden_cases": [
+            "GC01",
+            "GC02",
+            "GC03"
+          ],
+          "supplier_request": "848d8af23473490cb17780169a1ef0f8"
+        },
+        "common_finalization_final": {
+          "status": "passed",
+          "golden_cases": [
+            "GC01",
+            "GC02",
+            "GC03"
+          ],
+          "report": "build/artifacts/common-finalization.md",
+          "focused_supplier_request": "576b70ce2fa246d7a4add92f6032b232",
+          "result": "build/artifacts/common-finalization-final-golden-result.json",
+          "trace": "build/artifacts/common-finalization-final-golden-trace.jsonl",
+          "resolved_validation_finding": "workspace/common-finalization-comparison-finding/validation_findings.json"
+        }
+      }
+    }
+  ],
+  "status": "completed"
+}

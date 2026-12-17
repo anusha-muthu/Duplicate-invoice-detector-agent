@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://iip.oraclecorp.com/nitro-for-agent/project-state.schema.json",
+  "title": "Nitro for Agent managed project state",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "origin",
+    "harnessVersion",
+    "managedFiles",
+    "layout",
+    "sharedSections",
+    "readiness"
+  ],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "origin": {"enum": ["greenfield", "adopted"]},
+    "harnessVersion": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "managedFiles": {
+      "type": "object",
+      "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["agentRoot", "serviceRoot", "resourceRoot", "testRoot"],
+      "properties": {
+        "agentRoot": {"type": ["string", "null"]},
+        "serviceRoot": {"type": ["string", "null"]},
+        "resourceRoot": {"type": ["string", "null"]},
+        "testRoot": {"type": ["string", "null"]}
+      }
+    },
+    "sharedSections": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["agents", "codex"],
+      "properties": {
+        "agents": {"const": 1},
+        "codex": {"const": 1}
+      }
+    },
+    "readiness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": {"enum": ["ready", "setup_incomplete"]}
+      }
+    }
+  }
+}

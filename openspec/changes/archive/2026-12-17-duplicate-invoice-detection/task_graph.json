@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "change_id": "duplicate-invoice-detection",
+  "source": {
+    "tasks": "openspec/changes/duplicate-invoice-detection/tasks.md",
+    "task_contracts": "openspec/changes/duplicate-invoice-detection/task_contracts/*.json"
+  },
+  "tasks": [
+    {
+      "task_id": "task_001",
+      "title": "Implement fictional invoice data, matching, and exposure",
+      "dependencies": [],
+      "expected_artifacts": [
+        "resources/fixtures/invoices.json",
+        "services/invoices.py",
+        "tests/test_invoices.py"
+      ],
+      "evaluation_checks": [
+        "Full scan and lookups by each identifier type return only related records and cases. Distinguish missing, empty and ambiguous results and preserve raw fixture values and snapshot ID.",
+        "Repeated IDs take precedence for their case type even with conflicting fields. Use safe normalization and invoice-number fallback, exact supplier/date-or-period/amount/currency evidence for differing IDs, and preserve direct links, missing fields, conflict explanations and confidence.",
+        "Prove recurring amounts alone do not qualify, zero tolerances, missing fields and supplier name collisions. Include clean, conflicting, linked, overlapping, recurring and paid/voided/ineligible examples in the fictional fixture.",
+        "Use Decimal amounts and show counts and additional unpaid exposure by currency with reasons for uncertainty. Cover paid settlement, legitimate baseline, exclusions, overlapping evidence deduplication and uncertain conflicting obligations.",
+        "validation command: poetry run python -m unittest discover -s tests -p test_invoices.py"
+      ]
+    },
+    {
+      "task_id": "task_002",
+      "title": "Implement mock review queue and audit history",
+      "dependencies": [
+        "task_001"
+      ],
+      "expected_artifacts": [
+        "services/review_queue.py",
+        "tests/test_review_queue.py"
+      ],
+      "evaluation_checks": [
+        "New cases use stable keys from rule and sorted IDs, retain snapshot and evidence, start Pending management review and are assigned to Finance Management. Rescans reuse keys and preserve status and audit history.",
+        "Review transitions support Under review, Confirmed duplicate and Misclassified by the agent with optional notes, UTC timestamps and prior/new status. Reject stale updates, serialize writes and atomically replace the local mock JSON without exposing it as static content.",
+        "validation command: poetry run python -m unittest discover -s tests -p test_review_queue.py"
+      ]
+    },
+    {
+      "task_id": "task_003",
+      "title": "Verify the existing SDK and compatibility client dependencies",
+      "dependencies": [],
+      "expected_artifacts": [
+        "pyproject.toml",
+        "poetry.lock"
+      ],
+      "evaluation_checks": [
+        "Verify the Poetry manifest and lockfile are unchanged and lock validation passes.",
+        "Verify the project environment has IAT Agent SDK 3.1.0 and its existing langchain-openai client.",
+        "validation command: poetry check --lock",
+        "validation command: poetry run python -c 'from importlib.metadata import version; assert version(\"iat-agent-sdk\") == \"3.1.0\"; print(version(\"langchain-openai\"))'"
+      ]
+    },
+    {
+      "task_id": "task_004",
+      "title": "Bind the one-tool IAT agent to local Qwen",
+      "dependencies": [
+        "task_001"
+      ],
+      "expected_artifacts": [
+        "resources/agent-config.yaml",
+        "app_agents/lambdas/invoice_review.py",
+        "tests/test_agent_config.py"
+      ],
+      "evaluation_checks": [
+        "Preserve LANG_GRAPH_V2 start \u2192 invoice_agent \u2192 end, one REACT agent, exactly one read-only tool and request-local message state. Check installed schema, graph references, message reducer, labels, provider and environment interpolation; compare runtime graph and diagram when instantiation is feasible.",
+        "Use the existing BYO_LLM OpenAI-compatible client with qwen3:1.7b on Ollama's explicit loopback-only HTTP /v1 endpoint. The adapter exposes typed scan/invoice/supplier operations and returns structured data, ambiguity, absence and invalid argument outcomes.",
+        "Capture real result messages with correlation and reject missing tool output or unsupported model claims. YAML and unit verification are separate from actual model evidence.",
+        "validation command: poetry run python -m unittest discover -s tests -p test_agent_config.py"
+      ]
+    },
+    {
+      "task_id": "task_005",
+      "title": "Connect the loopback browser and review API",
+      "dependencies": [
+        "task_002",
+        "task_004"
+      ],
+      "expected_artifacts": [
+        "services/app.py",
+        "services/static/index.html",
+        "services/static/app.js",
+        "services/static/styles.css",
+        "tests/test_app.py"
+      ],
+      "evaluation_checks": [
+        "Expose the loopback browser and query flow. Handle bounded clarification and bare target follow-up, comparison requests, loading, empty and missing targets, confidence, contextual errors, and accessible keyboard/text states.",
+        "Render snapshot, grouped evidence, explanations, per-currency totals and uncertainty, queue and case detail comparisons, from validated tool and queue data. Escape untrusted text.",
+        "Only the separate reviewer action can change statuses or add notes. Upsert mock cases on accepted results. Queue and case reads remain available with Ollama down. Escalate connection, auth, tool and grounding failures with sanitized diagnostics and no automatic change of mode.",
+        "Offline tests demonstrate handling and persistence but cannot satisfy the live proof requirement.",
+        "validation command: poetry run python -m unittest discover -s tests -p test_app.py"
+      ]
+    },
+    {
+      "task_id": "task_006",
+      "title": "Document local operation and verify the live browser path",
+      "dependencies": [
+        "task_003",
+        "task_004",
+        "task_005"
+      ],
+      "expected_artifacts": [
+        "README.md"
+      ],
+      "evaluation_checks": [
+        "Document startup, the local model and URL, fixture and queue isolation, reviewer flow, error handling, and deterministic query handling as inactive fallback only.",
+        "Successful WSL probe must identify local qwen3:1.7b. Open the real browser, submit scan, invoice lookup and supplier lookup plus ambiguity follow-up, and capture matching request IDs, resolved model, real tool-call IDs/typed arguments, returned record IDs, snapshot and grounded browser response for each required operation.",
+        "Replicate queue review and rescan through the real browser. Keep live proof pending when probe or model/tool/readout fails; capture the exact sanitized error and use blocked_auth for explicit authentication failures. No mock, direct API replacement or cloud response counts as live proof.",
+        "validation command: curl --noproxy \"*\" --fail --silent --show-error --connect-timeout 4 --max-time 8 \"${DUPLICATE_INVOICE_OLLAMA_URL%/}/api/tags\"",
+        "validation command: DUPLICATE_INVOICE_OLLAMA_URL=<verified-local-http-url> poetry run uvicorn services.app:app --host 127.0.0.1 --port 8000",
+        "validation command: Browser http://127.0.0.1:8000/: run the scan, invoice and supplier operations and clarification from evaluation_plan.md; correlate actual SDK messages with displayed results.",
+        "validation command: poetry run python -m unittest discover -s tests"
+      ]
+    }
+  ]
+}

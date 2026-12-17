@@ -1,0 +1,4 @@
+interface:
+  display_name: "IAT Toolkitdocs Setup"
+  short_description: "Configure IAT docs through toolkitdocs"
+  default_prompt: "Use $iat-toolkitdocs-setup to verify or configure toolkitdocs for standalone IAT skills."

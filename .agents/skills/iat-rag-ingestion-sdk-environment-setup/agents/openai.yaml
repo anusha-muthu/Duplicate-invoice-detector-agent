@@ -1,0 +1,6 @@
+interface:
+  display_name: "Set Up IAT Ingestion Environment"
+  short_description: "Prepare compatible IAT ingestion environments"
+  default_prompt: "Use $iat-rag-ingestion-sdk-environment-setup to inspect the existing project tooling and SDK versions, select compatible ingestion requirements, and prepare or verify the approved environment without migrating package managers."
+policy:
+  allow_implicit_invocation: true

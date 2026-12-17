@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoice Review</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <header class="masthead"><div class="wrap">
+    <a class="brand" href="/">Invoice Review</a>
+    <span>Fictional invoice snapshot</span>
+  </div></header>
+  <main class="wrap">
+    <section class="workspace" aria-labelledby="page-heading">
+      <div>
+        <h1 id="page-heading">Duplicate invoice detection</h1>
+        <p class="subtitle">Investigate potential duplicates and record management decisions.</p>
+      </div>
+      <form id="query-form" class="query-panel">
+        <label for="question">Invoice review question</label>
+        <div class="query-input">
+          <input id="question" name="question" placeholder="Find potential duplicate invoices" maxlength="500" required>
+          <button id="query-submit">Run query</button>
+        </div>
+        <div class="examples" aria-label="Example questions">
+          <button class="example" type="button" data-question="Scan the snapshot for possible duplicate invoices">Scan snapshot</button>
+          <button class="example" type="button" data-question="Look up invoice ID ">Invoice lookup</button>
+          <button class="example" type="button" data-question="Look up supplier ">Supplier lookup</button>
+        </div>
+        <p id="query-status" role="status" aria-live="polite"></p>
+        <div id="clarification"></div>
+      </form>
+      <section id="query-results" class="results" aria-label="Query results" hidden></section>
+    </section>
+    <section class="queue" aria-labelledby="queue-heading">
+      <div class="section-heading">
+        <div><h2 id="queue-heading">Review queue</h2><p>Cases assigned to Finance Management</p></div>
+        <button type="button" id="refresh-queue" class="secondary">Refresh queue</button>
+      </div>
+      <p id="queue-status" role="status" aria-live="polite"></p>
+      <div class="table-scroll">
+        <table id="queue-table" hidden>
+          <thead><tr><th>Case</th><th>Supplier</th><th>Invoice references</th><th>Amounts</th><th>Confidence</th><th>Review team</th><th>Status</th></tr></thead>
+          <tbody id="queue-rows"></tbody>
+        </table>
+      </div>
+      <section id="case-details" aria-label="Case details" hidden></section>
+    </section>
+  </main>
+</body>
+</html>

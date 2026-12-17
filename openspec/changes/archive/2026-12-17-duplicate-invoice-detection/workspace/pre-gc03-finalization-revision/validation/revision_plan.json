@@ -1,0 +1,7 @@
+{
+  "status": "VALIDATION_PASSED",
+  "route_to": null,
+  "reason": "Compiled SDK, offline tests, and live GC01/GC02 Build replay satisfy the revised scope. The prior GC03 pass is preserved without a rerun.",
+  "finding_ids": [],
+  "required_updates": []
+}

@@ -1,0 +1,2176 @@
+{
+  "status": "passed",
+  "cases": {
+    "GC01": {
+      "scan tool and grounded Chrome response": true,
+      "conflicting repeated C-401 group": true,
+      "missing fields displayed in comparison evidence": true,
+      "recurring-only R-06 and R-07 excluded": true,
+      "browser expects EUR 120.25, USD 200.00, and 3 uncertain components": true,
+      "paid, voided, and ineligible excluded and expected rows counted": true,
+      "all six cases start pending": true
+    },
+    "GC02": {
+      "direct invoice lookup grounds exactly R-08 and R-09": true,
+      "ambiguity asks which invoice without tool binding, a tool call, or a queue write": true,
+      "bare C-401 invokes invoice and grounds the same linked records": true,
+      "review saved Under review in Chrome": true,
+      "live grounded rescan": true,
+      "same case, status, note, and UTC audit timestamp after rescan and reload": true
+    },
+    "GC03": {
+      "supplier tool and grounded Chrome response": true,
+      "supplier scope and grounded linked citations": true
+    }
+  },
+  "steps": [
+    {
+      "step": "GC01",
+      "mode": "live local qwen3:1.7b",
+      "http": 200,
+      "elapsed_s": 7.847,
+      "request_id": "71b3456319124dbea15858f8085f0480",
+      "model": "qwen3:1.7b",
+      "outcome": "tool_result",
+      "cited": [
+        "R-01",
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-05",
+        "R-08",
+        "R-09",
+        "R-10",
+        "R-11",
+        "R-12",
+        "R-13",
+        "R-14",
+        "R-15",
+        "R-16"
+      ],
+      "ui": "Query complete.",
+      "displayed_totals": [
+        "EUR 120.25",
+        "USD 200.00",
+        "3 uncertain component(s)"
+      ],
+      "clarification_kind": null,
+      "calls": [
+        {
+          "id": "call_mhnueblu",
+          "arguments": {
+            "operation": "scan",
+            "target": "",
+            "target_kind": ""
+          },
+          "snapshot": "fictional-invoices-v1",
+          "records": [
+            "R-01",
+            "R-02",
+            "R-03",
+            "R-04",
+            "R-05",
+            "R-06",
+            "R-07",
+            "R-08",
+            "R-09",
+            "R-10",
+            "R-11",
+            "R-12",
+            "R-13",
+            "R-14",
+            "R-15",
+            "R-16"
+          ],
+          "groups": [
+            {
+              "rule": "repeated_identifier",
+              "identifier": "a-101",
+              "confidence": "high",
+              "records": [
+                "R-01",
+                "R-02"
+              ],
+              "comparisons": [
+                {
+                  "records": [
+                    "R-01",
+                    "R-02"
+                  ],
+                  "date_basis": "billing_period",
+                  "matched": [
+                    "invoice_identifier",
+                    "invoice_number",
+                    "supplier",
+                    "billing_period",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "differing": [],
+                  "missing": [],
+                  "direct_link": true
+                }
+              ]
+            },
+            {
+              "rule": "repeated_identifier",
+              "identifier": "c-401",
+              "confidence": "low",
+              "records": [
+                "R-08",
+                "R-09"
+              ],
+              "comparisons": [
+                {
+                  "records": [
+                    "R-08",
+                    "R-09"
+                  ],
+                  "date_basis": "billing_period",
+                  "matched": [
+                    "invoice_identifier"
+                  ],
+                  "differing": [
+                    "invoice_number",
+                    "supplier",
+                    "billing_period",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "missing": [],
+                  "direct_link": true
+                }
+              ]
+            },
+            {
+              "rule": "repeated_identifier",
+              "identifier": "vs950",
+              "confidence": "high",
+              "records": [
+                "R-10",
+                "R-11"
+              ],
+              "comparisons": [
+                {
+                  "records": [
+                    "R-10",
+                    "R-11"
+                  ],
+                  "date_basis": "invoice_date",
+                  "matched": [
+                    "invoice_identifier",
+                    "invoice_number",
+                    "supplier",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "differing": [],
+                  "missing": [
+                    "billing_period"
+                  ],
+                  "direct_link": true
+                }
+              ]
+            },
+            {
+              "rule": "repeated_identifier",
+              "identifier": "d-700",
+              "confidence": "moderate",
+              "records": [
+                "R-12",
+                "R-13"
+              ],
+              "comparisons": [
+                {
+                  "records": [
+                    "R-12",
+                    "R-13"
+                  ],
+                  "date_basis": "invoice_date",
+                  "matched": [
+                    "invoice_identifier",
+                    "supplier",
+                    "currency"
+                  ],
+                  "differing": [
+                    "invoice_number"
+                  ],
+                  "missing": [
+                    "billing_period",
+                    "invoice_date",
+                    "amount"
+                  ],
+                  "direct_link": true
+                }
+              ]
+            },
+            {
+              "rule": "possible_match",
+              "identifier": null,
+              "confidence": "low",
+              "records": [
+                "R-01",
+                "R-02",
+                "R-03",
+                "R-04",
+                "R-05"
+              ],
+              "comparisons": [
+                {
+                  "records": [
+                    "R-01",
+                    "R-02"
+                  ],
+                  "date_basis": "billing_period",
+                  "matched": [
+                    "invoice_identifier",
+                    "invoice_number",
+                    "supplier",
+                    "billing_period",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "differing": [],
+                  "missing": [],
+                  "direct_link": false
+                },
+                {
+                  "records": [
+                    "R-01",
+                    "R-03"
+                  ],
+                  "date_basis": "billing_period",
+                  "matched": [
+                    "supplier",
+                    "billing_period",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "differing": [
+                    "invoice_identifier",
+                    "invoice_number"
+                  ],
+                  "missing": [],
+                  "direct_link": true
+                },
+                {
+                  "records": [
+                    "R-01",
+                    "R-04"
+                  ],
+                  "date_basis": "billing_period",
+                  "matched": [
+                    "supplier",
+                    "billing_period",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "differing": [
+                    "invoice_identifier",
+                    "invoice_number"
+                  ],
+                  "missing": [],
+                  "direct_link": true
+                },
+                {
+                  "records": [
+                    "R-01",
+                    "R-05"
+                  ],
+                  "date_basis": "billing_period",
+                  "matched": [
+                    "supplier",
+                    "billing_period",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "differing": [
+                    "invoice_identifier",
+                    "invoice_number"
+                  ],
+                  "missing": [],
+                  "direct_link": true
+                },
+                {
+                  "records": [
+                    "R-02",
+                    "R-03"
+                  ],
+                  "date_basis": "billing_period",
+                  "matched": [
+                    "supplier",
+                    "billing_period",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "differing": [
+                    "invoice_identifier",
+                    "invoice_number"
+                  ],
+                  "missing": [],
+                  "direct_link": true
+                },
+                {
+                  "records": [
+                    "R-02",
+                    "R-04"
+                  ],
+                  "date_basis": "billing_period",
+                  "matched": [
+                    "supplier",
+                    "billing_period",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "differing": [
+                    "invoice_identifier",
+                    "invoice_number"
+                  ],
+                  "missing": [],
+                  "direct_link": true
+                },
+                {
+                  "records": [
+                    "R-02",
+                    "R-05"
+                  ],
+                  "date_basis": "billing_period",
+                  "matched": [
+                    "supplier",
+                    "billing_period",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "differing": [
+                    "invoice_identifier",
+                    "invoice_number"
+                  ],
+                  "missing": [],
+                  "direct_link": true
+                },
+                {
+                  "records": [
+                    "R-03",
+                    "R-04"
+                  ],
+                  "date_basis": "billing_period",
+                  "matched": [
+                    "supplier",
+                    "billing_period",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "differing": [
+                    "invoice_identifier",
+                    "invoice_number"
+                  ],
+                  "missing": [],
+                  "direct_link": true
+                },
+                {
+                  "records": [
+                    "R-03",
+                    "R-05"
+                  ],
+                  "date_basis": "billing_period",
+                  "matched": [
+                    "supplier",
+                    "billing_period",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "differing": [
+                    "invoice_identifier",
+                    "invoice_number"
+                  ],
+                  "missing": [],
+                  "direct_link": true
+                },
+                {
+                  "records": [
+                    "R-04",
+                    "R-05"
+                  ],
+                  "date_basis": "billing_period",
+                  "matched": [
+                    "supplier",
+                    "billing_period",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "differing": [
+                    "invoice_identifier",
+                    "invoice_number"
+                  ],
+                  "missing": [],
+                  "direct_link": true
+                }
+              ]
+            },
+            {
+              "rule": "possible_match",
+              "identifier": null,
+              "confidence": "low",
+              "records": [
+                "R-14",
+                "R-15",
+                "R-16"
+              ],
+              "comparisons": [
+                {
+                  "records": [
+                    "R-14",
+                    "R-15"
+                  ],
+                  "date_basis": "invoice_date",
+                  "matched": [
+                    "supplier",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "differing": [
+                    "invoice_identifier",
+                    "invoice_number"
+                  ],
+                  "missing": [
+                    "billing_period"
+                  ],
+                  "direct_link": true
+                },
+                {
+                  "records": [
+                    "R-14",
+                    "R-16"
+                  ],
+                  "date_basis": "billing_period",
+                  "matched": [
+                    "supplier",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "differing": [
+                    "invoice_identifier",
+                    "invoice_number",
+                    "billing_period"
+                  ],
+                  "missing": [],
+                  "direct_link": false
+                },
+                {
+                  "records": [
+                    "R-15",
+                    "R-16"
+                  ],
+                  "date_basis": "invoice_date",
+                  "matched": [
+                    "supplier",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "differing": [
+                    "invoice_identifier",
+                    "invoice_number"
+                  ],
+                  "missing": [
+                    "billing_period"
+                  ],
+                  "direct_link": true
+                }
+              ]
+            }
+          ],
+          "exposure": {
+            "totals": {
+              "EUR": "120.25",
+              "USD": "200.00"
+            },
+            "uncertain_components": 3,
+            "components": [
+              {
+                "record_ids": [
+                  "R-01",
+                  "R-02",
+                  "R-03",
+                  "R-04",
+                  "R-05"
+                ],
+                "counted_record_ids": [
+                  "R-01",
+                  "R-02"
+                ],
+                "excluded": {
+                  "R-04": "voided",
+                  "R-05": "ineligible",
+                  "R-03": "paid"
+                },
+                "baseline_record_id": null,
+                "settled_record_ids": [
+                  "R-03"
+                ],
+                "status": "estimated",
+                "currency": "USD",
+                "amount": "200.00",
+                "shared_component": false,
+                "attributed_elsewhere": []
+              },
+              {
+                "record_ids": [
+                  "R-08",
+                  "R-09"
+                ],
+                "counted_record_ids": [],
+                "excluded": {},
+                "baseline_record_id": null,
+                "settled_record_ids": [],
+                "status": "uncertain",
+                "reasons": [
+                  "Evidence cannot establish one consistent obligation"
+                ],
+                "shared_component": false
+              },
+              {
+                "record_ids": [
+                  "R-10",
+                  "R-11"
+                ],
+                "counted_record_ids": [
+                  "R-11"
+                ],
+                "excluded": {},
+                "baseline_record_id": "R-10",
+                "settled_record_ids": [],
+                "status": "estimated",
+                "currency": "EUR",
+                "amount": "120.25",
+                "shared_component": false,
+                "attributed_elsewhere": []
+              },
+              {
+                "record_ids": [
+                  "R-12",
+                  "R-13"
+                ],
+                "counted_record_ids": [],
+                "excluded": {},
+                "baseline_record_id": null,
+                "settled_record_ids": [],
+                "status": "uncertain",
+                "reasons": [
+                  "Evidence cannot establish one consistent obligation",
+                  "Unknown or invalid payable amount or currency"
+                ],
+                "shared_component": false
+              },
+              {
+                "record_ids": [
+                  "R-14",
+                  "R-15",
+                  "R-16"
+                ],
+                "counted_record_ids": [],
+                "excluded": {},
+                "baseline_record_id": null,
+                "settled_record_ids": [],
+                "status": "uncertain",
+                "reasons": [
+                  "Evidence cannot establish one consistent obligation"
+                ],
+                "shared_component": false
+              }
+            ]
+          },
+          "display_correlated": true
+        }
+      ],
+      "queue": [
+        {
+          "case_id": "CASE-c92e542106ae0a5b",
+          "status": "Pending management review",
+          "review_team": "Finance Management"
+        },
+        {
+          "case_id": "CASE-9afe2c3e7273e342",
+          "status": "Pending management review",
+          "review_team": "Finance Management"
+        },
+        {
+          "case_id": "CASE-29fb5551a4a75107",
+          "status": "Pending management review",
+          "review_team": "Finance Management"
+        },
+        {
+          "case_id": "CASE-8644f0b4fe6e37ee",
+          "status": "Pending management review",
+          "review_team": "Finance Management"
+        },
+        {
+          "case_id": "CASE-a0902cea63a27a0d",
+          "status": "Pending management review",
+          "review_team": "Finance Management"
+        },
+        {
+          "case_id": "CASE-1845cbb46450d442",
+          "status": "Pending management review",
+          "review_team": "Finance Management"
+        }
+      ],
+      "trace": {
+        "model_calls": [
+          {
+            "seconds": 1.351,
+            "response": [
+              {
+                "text": "",
+                "tool_calls": [
+                  {
+                    "name": "invoice_review",
+                    "args": {
+                      "operation": "scan",
+                      "target": "",
+                      "target_kind": ""
+                    },
+                    "id": "call_mhnueblu",
+                    "type": "tool_call"
+                  }
+                ],
+                "usage": {
+                  "input_tokens": 365,
+                  "output_tokens": 30,
+                  "total_tokens": 395,
+                  "input_token_details": {
+                    "cache_read": 341
+                  },
+                  "output_token_details": {}
+                }
+              }
+            ]
+          },
+          {
+            "seconds": 3.498,
+            "response": [
+              {
+                "text": "{\n  \"outcome\": \"tool_result\",\n  \"record_ids\": [\"R-01\", \"R-02\", \"R-03\", \"R-04\", \"R-05\", \"R-08\", \"R-09\", \"R-10\", \"R-11\", \"R-12\", \"R-13\", \"R-14\", \"R-15\", \"R-16\"]\n}",
+                "tool_calls": [],
+                "usage": {
+                  "input_tokens": 281,
+                  "output_tokens": 100,
+                  "total_tokens": 381,
+                  "input_token_details": {
+                    "cache_read": 280
+                  },
+                  "output_token_details": {}
+                }
+              }
+            ]
+          }
+        ],
+        "provider_calls": [
+          {
+            "seconds": 1.341,
+            "tool_names": [
+              "invoice_review"
+            ],
+            "local_model": "qwen3:1.7b",
+            "reasoning_effort": "none",
+            "response_format": null
+          },
+          {
+            "seconds": 3.489,
+            "tool_names": [],
+            "local_model": "qwen3:1.7b",
+            "reasoning_effort": "none",
+            "response_format": {
+              "type": "json_schema",
+              "json_schema": {
+                "name": "invoice_evidence_answer",
+                "strict": true,
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "outcome": {
+                      "type": "string",
+                      "enum": [
+                        "tool_result"
+                      ]
+                    },
+                    "record_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "R-01",
+                          "R-02",
+                          "R-03",
+                          "R-04",
+                          "R-05",
+                          "R-08",
+                          "R-09",
+                          "R-10",
+                          "R-11",
+                          "R-12",
+                          "R-13",
+                          "R-14",
+                          "R-15",
+                          "R-16"
+                        ]
+                      },
+                      "minItems": 1
+                    }
+                  },
+                  "required": [
+                    "outcome",
+                    "record_ids"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        ],
+        "tool_result_count": 1,
+        "terminal": "grounding_passed"
+      }
+    },
+    {
+      "step": "GC02.invoice",
+      "mode": "live local qwen3:1.7b",
+      "http": 200,
+      "elapsed_s": 4.569,
+      "request_id": "cb924b7617034915ba8fb2ca5a93a322",
+      "model": "qwen3:1.7b",
+      "outcome": "tool_result",
+      "cited": [
+        "R-08",
+        "R-09"
+      ],
+      "ui": "Query complete.",
+      "displayed_totals": [],
+      "clarification_kind": null,
+      "calls": [
+        {
+          "id": "call_syrhha8n",
+          "arguments": {
+            "target": "C-401",
+            "target_kind": "invoice_id",
+            "operation": "invoice"
+          },
+          "snapshot": "fictional-invoices-v1",
+          "records": [
+            "R-08",
+            "R-09"
+          ],
+          "groups": [
+            {
+              "rule": "repeated_identifier",
+              "identifier": "c-401",
+              "confidence": "low",
+              "records": [
+                "R-08",
+                "R-09"
+              ],
+              "comparisons": [
+                {
+                  "records": [
+                    "R-08",
+                    "R-09"
+                  ],
+                  "date_basis": "billing_period",
+                  "matched": [
+                    "invoice_identifier"
+                  ],
+                  "differing": [
+                    "invoice_number",
+                    "supplier",
+                    "billing_period",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "missing": [],
+                  "direct_link": true
+                }
+              ]
+            }
+          ],
+          "exposure": {
+            "totals": {},
+            "uncertain_components": 1,
+            "components": [
+              {
+                "record_ids": [
+                  "R-08",
+                  "R-09"
+                ],
+                "counted_record_ids": [],
+                "excluded": {},
+                "baseline_record_id": null,
+                "settled_record_ids": [],
+                "status": "uncertain",
+                "reasons": [
+                  "Evidence cannot establish one consistent obligation"
+                ],
+                "shared_component": false
+              }
+            ]
+          },
+          "display_correlated": true
+        }
+      ],
+      "queue": [
+        {
+          "case_id": "CASE-9afe2c3e7273e342",
+          "status": "Pending management review",
+          "review_team": "Finance Management"
+        }
+      ],
+      "trace": {
+        "model_calls": [
+          {
+            "seconds": 2.123,
+            "response": [
+              {
+                "text": "",
+                "tool_calls": [
+                  {
+                    "name": "invoice_review",
+                    "args": {
+                      "target": "C-401",
+                      "target_kind": "invoice_id",
+                      "operation": "invoice"
+                    },
+                    "id": "call_syrhha8n",
+                    "type": "tool_call"
+                  }
+                ],
+                "usage": {
+                  "input_tokens": 397,
+                  "output_tokens": 38,
+                  "total_tokens": 435,
+                  "input_token_details": {
+                    "cache_read": 338
+                  },
+                  "output_token_details": {}
+                }
+              }
+            ]
+          },
+          {
+            "seconds": 2.347,
+            "response": [
+              {
+                "text": "{\n  \"outcome\": \"tool_result\",\n  \"record_ids\": [\"R-08\", \"R-09\"]\n}",
+                "tool_calls": [],
+                "usage": {
+                  "input_tokens": 261,
+                  "output_tokens": 28,
+                  "total_tokens": 289,
+                  "input_token_details": {
+                    "cache_read": 122
+                  },
+                  "output_token_details": {}
+                }
+              }
+            ]
+          }
+        ],
+        "provider_calls": [
+          {
+            "seconds": 2.121,
+            "tool_names": [
+              "invoice_review"
+            ],
+            "local_model": "qwen3:1.7b",
+            "reasoning_effort": "none",
+            "response_format": null
+          },
+          {
+            "seconds": 2.344,
+            "tool_names": [],
+            "local_model": "qwen3:1.7b",
+            "reasoning_effort": "none",
+            "response_format": {
+              "type": "json_schema",
+              "json_schema": {
+                "name": "invoice_evidence_answer",
+                "strict": true,
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "outcome": {
+                      "type": "string",
+                      "enum": [
+                        "tool_result"
+                      ]
+                    },
+                    "record_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "R-08",
+                          "R-09"
+                        ]
+                      },
+                      "minItems": 1
+                    }
+                  },
+                  "required": [
+                    "outcome",
+                    "record_ids"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        ],
+        "tool_result_count": 1,
+        "terminal": "grounding_passed"
+      }
+    },
+    {
+      "step": "GC02.ambiguous",
+      "mode": "live local qwen3:1.7b",
+      "http": 200,
+      "elapsed_s": 1.282,
+      "request_id": "cfedb91f99af4e1db625eab9085b7ff2",
+      "model": "qwen3:1.7b",
+      "outcome": "clarify_invoice",
+      "cited": [],
+      "ui": "Which invoice should I look up? Enter its record ID, invoice ID, or invoice number.",
+      "displayed_totals": [],
+      "clarification_kind": "invoice",
+      "calls": [],
+      "queue": [],
+      "trace": {
+        "model_calls": [
+          {
+            "seconds": 1.239,
+            "response": [
+              {
+                "text": "{\n  \"outcome\": \"clarify_invoice\",\n  \"record_ids\": []\n}",
+                "tool_calls": [],
+                "usage": {
+                  "input_tokens": 177,
+                  "output_tokens": 18,
+                  "total_tokens": 195,
+                  "input_token_details": {
+                    "cache_read": 122
+                  },
+                  "output_token_details": {}
+                }
+              }
+            ]
+          }
+        ],
+        "provider_calls": [
+          {
+            "seconds": 1.237,
+            "tool_names": [],
+            "local_model": "qwen3:1.7b",
+            "reasoning_effort": "none",
+            "response_format": {
+              "type": "json_schema",
+              "json_schema": {
+                "name": "invoice_clarification",
+                "strict": true,
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "outcome": {
+                      "type": "string",
+                      "enum": [
+                        "clarify_invoice"
+                      ]
+                    },
+                    "record_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "maxItems": 0
+                    }
+                  },
+                  "required": [
+                    "outcome",
+                    "record_ids"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        ],
+        "tool_result_count": 0,
+        "terminal": "grounding_passed"
+      }
+    },
+    {
+      "step": "GC02.bare",
+      "mode": "live local qwen3:1.7b",
+      "http": 200,
+      "elapsed_s": 5.612,
+      "request_id": "b02cd6faf25f4dfab25e40cbb0e27655",
+      "model": "qwen3:1.7b",
+      "outcome": "tool_result",
+      "cited": [
+        "R-08",
+        "R-09"
+      ],
+      "ui": "Query complete.",
+      "displayed_totals": [],
+      "clarification_kind": null,
+      "calls": [
+        {
+          "id": "call_0u5ls8nk",
+          "arguments": {
+            "target": "C-401",
+            "target_kind": "",
+            "operation": "invoice"
+          },
+          "snapshot": "fictional-invoices-v1",
+          "records": [
+            "R-08",
+            "R-09"
+          ],
+          "groups": [
+            {
+              "rule": "repeated_identifier",
+              "identifier": "c-401",
+              "confidence": "low",
+              "records": [
+                "R-08",
+                "R-09"
+              ],
+              "comparisons": [
+                {
+                  "records": [
+                    "R-08",
+                    "R-09"
+                  ],
+                  "date_basis": "billing_period",
+                  "matched": [
+                    "invoice_identifier"
+                  ],
+                  "differing": [
+                    "invoice_number",
+                    "supplier",
+                    "billing_period",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "missing": [],
+                  "direct_link": true
+                }
+              ]
+            }
+          ],
+          "exposure": {
+            "totals": {},
+            "uncertain_components": 1,
+            "components": [
+              {
+                "record_ids": [
+                  "R-08",
+                  "R-09"
+                ],
+                "counted_record_ids": [],
+                "excluded": {},
+                "baseline_record_id": null,
+                "settled_record_ids": [],
+                "status": "uncertain",
+                "reasons": [
+                  "Evidence cannot establish one consistent obligation"
+                ],
+                "shared_component": false
+              }
+            ]
+          },
+          "display_correlated": true
+        }
+      ],
+      "queue": [
+        {
+          "case_id": "CASE-9afe2c3e7273e342",
+          "status": "Pending management review",
+          "review_team": "Finance Management"
+        }
+      ],
+      "trace": {
+        "model_calls": [
+          {
+            "seconds": 3.0,
+            "response": [
+              {
+                "text": "",
+                "tool_calls": [
+                  {
+                    "name": "invoice_review",
+                    "args": {
+                      "target": "C-401",
+                      "target_kind": "",
+                      "operation": "invoice"
+                    },
+                    "id": "call_0u5ls8nk",
+                    "type": "tool_call"
+                  }
+                ],
+                "usage": {
+                  "input_tokens": 459,
+                  "output_tokens": 36,
+                  "total_tokens": 495,
+                  "input_token_details": {
+                    "cache_read": 338
+                  },
+                  "output_token_details": {}
+                }
+              }
+            ]
+          },
+          {
+            "seconds": 2.337,
+            "response": [
+              {
+                "text": "{\n  \"outcome\": \"tool_result\",\n  \"record_ids\": [\"R-08\", \"R-09\"]\n}",
+                "tool_calls": [],
+                "usage": {
+                  "input_tokens": 321,
+                  "output_tokens": 28,
+                  "total_tokens": 349,
+                  "input_token_details": {
+                    "cache_read": 164
+                  },
+                  "output_token_details": {}
+                }
+              }
+            ]
+          }
+        ],
+        "provider_calls": [
+          {
+            "seconds": 2.998,
+            "tool_names": [
+              "invoice_review"
+            ],
+            "local_model": "qwen3:1.7b",
+            "reasoning_effort": "none",
+            "response_format": null
+          },
+          {
+            "seconds": 2.333,
+            "tool_names": [],
+            "local_model": "qwen3:1.7b",
+            "reasoning_effort": "none",
+            "response_format": {
+              "type": "json_schema",
+              "json_schema": {
+                "name": "invoice_evidence_answer",
+                "strict": true,
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "outcome": {
+                      "type": "string",
+                      "enum": [
+                        "tool_result"
+                      ]
+                    },
+                    "record_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "R-08",
+                          "R-09"
+                        ]
+                      },
+                      "minItems": 1
+                    }
+                  },
+                  "required": [
+                    "outcome",
+                    "record_ids"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        ],
+        "tool_result_count": 1,
+        "terminal": "grounding_passed"
+      }
+    },
+    {
+      "step": "GC02.review",
+      "mode": "browser reviewer action",
+      "case_id": "CASE-9afe2c3e7273e342",
+      "status": "Under review",
+      "timestamp": "2026-12-17T08:13:22+00:00"
+    },
+    {
+      "step": "GC02.rescan",
+      "mode": "live local qwen3:1.7b",
+      "http": 200,
+      "elapsed_s": 5.347,
+      "request_id": "ff8f58133e8d49fdadf4c722f1b09456",
+      "model": "qwen3:1.7b",
+      "outcome": "tool_result",
+      "cited": [
+        "R-01",
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-05",
+        "R-08",
+        "R-09",
+        "R-10",
+        "R-11",
+        "R-12",
+        "R-13",
+        "R-14",
+        "R-15",
+        "R-16"
+      ],
+      "ui": "Query complete.",
+      "displayed_totals": [
+        "EUR 120.25",
+        "USD 200.00",
+        "3 uncertain component(s)"
+      ],
+      "clarification_kind": null,
+      "calls": [
+        {
+          "id": "call_w27mlo64",
+          "arguments": {
+            "operation": "scan",
+            "target": "",
+            "target_kind": ""
+          },
+          "snapshot": "fictional-invoices-v1",
+          "records": [
+            "R-01",
+            "R-02",
+            "R-03",
+            "R-04",
+            "R-05",
+            "R-06",
+            "R-07",
+            "R-08",
+            "R-09",
+            "R-10",
+            "R-11",
+            "R-12",
+            "R-13",
+            "R-14",
+            "R-15",
+            "R-16"
+          ],
+          "groups": [
+            {
+              "rule": "repeated_identifier",
+              "identifier": "a-101",
+              "confidence": "high",
+              "records": [
+                "R-01",
+                "R-02"
+              ],
+              "comparisons": [
+                {
+                  "records": [
+                    "R-01",
+                    "R-02"
+                  ],
+                  "date_basis": "billing_period",
+                  "matched": [
+                    "invoice_identifier",
+                    "invoice_number",
+                    "supplier",
+                    "billing_period",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "differing": [],
+                  "missing": [],
+                  "direct_link": true
+                }
+              ]
+            },
+            {
+              "rule": "repeated_identifier",
+              "identifier": "c-401",
+              "confidence": "low",
+              "records": [
+                "R-08",
+                "R-09"
+              ],
+              "comparisons": [
+                {
+                  "records": [
+                    "R-08",
+                    "R-09"
+                  ],
+                  "date_basis": "billing_period",
+                  "matched": [
+                    "invoice_identifier"
+                  ],
+                  "differing": [
+                    "invoice_number",
+                    "supplier",
+                    "billing_period",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "missing": [],
+                  "direct_link": true
+                }
+              ]
+            },
+            {
+              "rule": "repeated_identifier",
+              "identifier": "vs950",
+              "confidence": "high",
+              "records": [
+                "R-10",
+                "R-11"
+              ],
+              "comparisons": [
+                {
+                  "records": [
+                    "R-10",
+                    "R-11"
+                  ],
+                  "date_basis": "invoice_date",
+                  "matched": [
+                    "invoice_identifier",
+                    "invoice_number",
+                    "supplier",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "differing": [],
+                  "missing": [
+                    "billing_period"
+                  ],
+                  "direct_link": true
+                }
+              ]
+            },
+            {
+              "rule": "repeated_identifier",
+              "identifier": "d-700",
+              "confidence": "moderate",
+              "records": [
+                "R-12",
+                "R-13"
+              ],
+              "comparisons": [
+                {
+                  "records": [
+                    "R-12",
+                    "R-13"
+                  ],
+                  "date_basis": "invoice_date",
+                  "matched": [
+                    "invoice_identifier",
+                    "supplier",
+                    "currency"
+                  ],
+                  "differing": [
+                    "invoice_number"
+                  ],
+                  "missing": [
+                    "billing_period",
+                    "invoice_date",
+                    "amount"
+                  ],
+                  "direct_link": true
+                }
+              ]
+            },
+            {
+              "rule": "possible_match",
+              "identifier": null,
+              "confidence": "low",
+              "records": [
+                "R-01",
+                "R-02",
+                "R-03",
+                "R-04",
+                "R-05"
+              ],
+              "comparisons": [
+                {
+                  "records": [
+                    "R-01",
+                    "R-02"
+                  ],
+                  "date_basis": "billing_period",
+                  "matched": [
+                    "invoice_identifier",
+                    "invoice_number",
+                    "supplier",
+                    "billing_period",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "differing": [],
+                  "missing": [],
+                  "direct_link": false
+                },
+                {
+                  "records": [
+                    "R-01",
+                    "R-03"
+                  ],
+                  "date_basis": "billing_period",
+                  "matched": [
+                    "supplier",
+                    "billing_period",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "differing": [
+                    "invoice_identifier",
+                    "invoice_number"
+                  ],
+                  "missing": [],
+                  "direct_link": true
+                },
+                {
+                  "records": [
+                    "R-01",
+                    "R-04"
+                  ],
+                  "date_basis": "billing_period",
+                  "matched": [
+                    "supplier",
+                    "billing_period",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "differing": [
+                    "invoice_identifier",
+                    "invoice_number"
+                  ],
+                  "missing": [],
+                  "direct_link": true
+                },
+                {
+                  "records": [
+                    "R-01",
+                    "R-05"
+                  ],
+                  "date_basis": "billing_period",
+                  "matched": [
+                    "supplier",
+                    "billing_period",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "differing": [
+                    "invoice_identifier",
+                    "invoice_number"
+                  ],
+                  "missing": [],
+                  "direct_link": true
+                },
+                {
+                  "records": [
+                    "R-02",
+                    "R-03"
+                  ],
+                  "date_basis": "billing_period",
+                  "matched": [
+                    "supplier",
+                    "billing_period",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "differing": [
+                    "invoice_identifier",
+                    "invoice_number"
+                  ],
+                  "missing": [],
+                  "direct_link": true
+                },
+                {
+                  "records": [
+                    "R-02",
+                    "R-04"
+                  ],
+                  "date_basis": "billing_period",
+                  "matched": [
+                    "supplier",
+                    "billing_period",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "differing": [
+                    "invoice_identifier",
+                    "invoice_number"
+                  ],
+                  "missing": [],
+                  "direct_link": true
+                },
+                {
+                  "records": [
+                    "R-02",
+                    "R-05"
+                  ],
+                  "date_basis": "billing_period",
+                  "matched": [
+                    "supplier",
+                    "billing_period",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "differing": [
+                    "invoice_identifier",
+                    "invoice_number"
+                  ],
+                  "missing": [],
+                  "direct_link": true
+                },
+                {
+                  "records": [
+                    "R-03",
+                    "R-04"
+                  ],
+                  "date_basis": "billing_period",
+                  "matched": [
+                    "supplier",
+                    "billing_period",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "differing": [
+                    "invoice_identifier",
+                    "invoice_number"
+                  ],
+                  "missing": [],
+                  "direct_link": true
+                },
+                {
+                  "records": [
+                    "R-03",
+                    "R-05"
+                  ],
+                  "date_basis": "billing_period",
+                  "matched": [
+                    "supplier",
+                    "billing_period",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "differing": [
+                    "invoice_identifier",
+                    "invoice_number"
+                  ],
+                  "missing": [],
+                  "direct_link": true
+                },
+                {
+                  "records": [
+                    "R-04",
+                    "R-05"
+                  ],
+                  "date_basis": "billing_period",
+                  "matched": [
+                    "supplier",
+                    "billing_period",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "differing": [
+                    "invoice_identifier",
+                    "invoice_number"
+                  ],
+                  "missing": [],
+                  "direct_link": true
+                }
+              ]
+            },
+            {
+              "rule": "possible_match",
+              "identifier": null,
+              "confidence": "low",
+              "records": [
+                "R-14",
+                "R-15",
+                "R-16"
+              ],
+              "comparisons": [
+                {
+                  "records": [
+                    "R-14",
+                    "R-15"
+                  ],
+                  "date_basis": "invoice_date",
+                  "matched": [
+                    "supplier",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "differing": [
+                    "invoice_identifier",
+                    "invoice_number"
+                  ],
+                  "missing": [
+                    "billing_period"
+                  ],
+                  "direct_link": true
+                },
+                {
+                  "records": [
+                    "R-14",
+                    "R-16"
+                  ],
+                  "date_basis": "billing_period",
+                  "matched": [
+                    "supplier",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "differing": [
+                    "invoice_identifier",
+                    "invoice_number",
+                    "billing_period"
+                  ],
+                  "missing": [],
+                  "direct_link": false
+                },
+                {
+                  "records": [
+                    "R-15",
+                    "R-16"
+                  ],
+                  "date_basis": "invoice_date",
+                  "matched": [
+                    "supplier",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "differing": [
+                    "invoice_identifier",
+                    "invoice_number"
+                  ],
+                  "missing": [
+                    "billing_period"
+                  ],
+                  "direct_link": true
+                }
+              ]
+            }
+          ],
+          "exposure": {
+            "totals": {
+              "EUR": "120.25",
+              "USD": "200.00"
+            },
+            "uncertain_components": 3,
+            "components": [
+              {
+                "record_ids": [
+                  "R-01",
+                  "R-02",
+                  "R-03",
+                  "R-04",
+                  "R-05"
+                ],
+                "counted_record_ids": [
+                  "R-01",
+                  "R-02"
+                ],
+                "excluded": {
+                  "R-04": "voided",
+                  "R-05": "ineligible",
+                  "R-03": "paid"
+                },
+                "baseline_record_id": null,
+                "settled_record_ids": [
+                  "R-03"
+                ],
+                "status": "estimated",
+                "currency": "USD",
+                "amount": "200.00",
+                "shared_component": false,
+                "attributed_elsewhere": []
+              },
+              {
+                "record_ids": [
+                  "R-08",
+                  "R-09"
+                ],
+                "counted_record_ids": [],
+                "excluded": {},
+                "baseline_record_id": null,
+                "settled_record_ids": [],
+                "status": "uncertain",
+                "reasons": [
+                  "Evidence cannot establish one consistent obligation"
+                ],
+                "shared_component": false
+              },
+              {
+                "record_ids": [
+                  "R-10",
+                  "R-11"
+                ],
+                "counted_record_ids": [
+                  "R-11"
+                ],
+                "excluded": {},
+                "baseline_record_id": "R-10",
+                "settled_record_ids": [],
+                "status": "estimated",
+                "currency": "EUR",
+                "amount": "120.25",
+                "shared_component": false,
+                "attributed_elsewhere": []
+              },
+              {
+                "record_ids": [
+                  "R-12",
+                  "R-13"
+                ],
+                "counted_record_ids": [],
+                "excluded": {},
+                "baseline_record_id": null,
+                "settled_record_ids": [],
+                "status": "uncertain",
+                "reasons": [
+                  "Evidence cannot establish one consistent obligation",
+                  "Unknown or invalid payable amount or currency"
+                ],
+                "shared_component": false
+              },
+              {
+                "record_ids": [
+                  "R-14",
+                  "R-15",
+                  "R-16"
+                ],
+                "counted_record_ids": [],
+                "excluded": {},
+                "baseline_record_id": null,
+                "settled_record_ids": [],
+                "status": "uncertain",
+                "reasons": [
+                  "Evidence cannot establish one consistent obligation"
+                ],
+                "shared_component": false
+              }
+            ]
+          },
+          "display_correlated": true
+        }
+      ],
+      "queue": [
+        {
+          "case_id": "CASE-c92e542106ae0a5b",
+          "status": "Pending management review",
+          "review_team": "Finance Management"
+        },
+        {
+          "case_id": "CASE-9afe2c3e7273e342",
+          "status": "Under review",
+          "review_team": "Finance Management"
+        },
+        {
+          "case_id": "CASE-29fb5551a4a75107",
+          "status": "Pending management review",
+          "review_team": "Finance Management"
+        },
+        {
+          "case_id": "CASE-8644f0b4fe6e37ee",
+          "status": "Pending management review",
+          "review_team": "Finance Management"
+        },
+        {
+          "case_id": "CASE-a0902cea63a27a0d",
+          "status": "Pending management review",
+          "review_team": "Finance Management"
+        },
+        {
+          "case_id": "CASE-1845cbb46450d442",
+          "status": "Pending management review",
+          "review_team": "Finance Management"
+        }
+      ],
+      "trace": {
+        "model_calls": [
+          {
+            "seconds": 1.628,
+            "response": [
+              {
+                "text": "",
+                "tool_calls": [
+                  {
+                    "name": "invoice_review",
+                    "args": {
+                      "operation": "scan",
+                      "target": "",
+                      "target_kind": ""
+                    },
+                    "id": "call_w27mlo64",
+                    "type": "tool_call"
+                  }
+                ],
+                "usage": {
+                  "input_tokens": 365,
+                  "output_tokens": 30,
+                  "total_tokens": 395,
+                  "input_token_details": {
+                    "cache_read": 338
+                  },
+                  "output_token_details": {}
+                }
+              }
+            ]
+          },
+          {
+            "seconds": 3.568,
+            "response": [
+              {
+                "text": "{\n  \"outcome\": \"tool_result\",\n  \"record_ids\": [\"R-01\", \"R-02\", \"R-03\", \"R-04\", \"R-05\", \"R-08\", \"R-09\", \"R-10\", \"R-11\", \"R-12\", \"R-13\", \"R-14\", \"R-15\", \"R-16\"]\n}",
+                "tool_calls": [],
+                "usage": {
+                  "input_tokens": 281,
+                  "output_tokens": 100,
+                  "total_tokens": 381,
+                  "input_token_details": {
+                    "cache_read": 280
+                  },
+                  "output_token_details": {}
+                }
+              }
+            ]
+          }
+        ],
+        "provider_calls": [
+          {
+            "seconds": 1.626,
+            "tool_names": [
+              "invoice_review"
+            ],
+            "local_model": "qwen3:1.7b",
+            "reasoning_effort": "none",
+            "response_format": null
+          },
+          {
+            "seconds": 3.565,
+            "tool_names": [],
+            "local_model": "qwen3:1.7b",
+            "reasoning_effort": "none",
+            "response_format": {
+              "type": "json_schema",
+              "json_schema": {
+                "name": "invoice_evidence_answer",
+                "strict": true,
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "outcome": {
+                      "type": "string",
+                      "enum": [
+                        "tool_result"
+                      ]
+                    },
+                    "record_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "R-01",
+                          "R-02",
+                          "R-03",
+                          "R-04",
+                          "R-05",
+                          "R-08",
+                          "R-09",
+                          "R-10",
+                          "R-11",
+                          "R-12",
+                          "R-13",
+                          "R-14",
+                          "R-15",
+                          "R-16"
+                        ]
+                      },
+                      "minItems": 1
+                    }
+                  },
+                  "required": [
+                    "outcome",
+                    "record_ids"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        ],
+        "tool_result_count": 1,
+        "terminal": "grounding_passed"
+      }
+    },
+    {
+      "step": "GC02.persistence",
+      "mode": "browser reviewer action",
+      "case_id": "CASE-9afe2c3e7273e342",
+      "same_case_on_rescan": true,
+      "status_on_rescan": "Under review",
+      "status_after_reload": true,
+      "note_present": true,
+      "audit_transition_present": true,
+      "timestamp": "2026-12-17T08:13:22+00:00",
+      "same_timestamp": true
+    },
+    {
+      "step": "GC03",
+      "mode": "live local qwen3:1.7b",
+      "http": 200,
+      "elapsed_s": 2.825,
+      "request_id": "33148bfd73ce4c10a2053a4271b096fb",
+      "model": "qwen3:1.7b",
+      "outcome": "tool_result",
+      "cited": [
+        "R-08",
+        "R-09"
+      ],
+      "ui": "Query complete.",
+      "displayed_totals": [],
+      "clarification_kind": null,
+      "calls": [
+        {
+          "id": "call_peycdv1m",
+          "arguments": {
+            "operation": "supplier",
+            "target": "SUP-2",
+            "target_kind": "supplier_id"
+          },
+          "snapshot": "fictional-invoices-v1",
+          "records": [
+            "R-08"
+          ],
+          "groups": [
+            {
+              "rule": "repeated_identifier",
+              "identifier": "c-401",
+              "confidence": "low",
+              "records": [
+                "R-08",
+                "R-09"
+              ],
+              "comparisons": [
+                {
+                  "records": [
+                    "R-08",
+                    "R-09"
+                  ],
+                  "date_basis": "billing_period",
+                  "matched": [
+                    "invoice_identifier"
+                  ],
+                  "differing": [
+                    "invoice_number",
+                    "supplier",
+                    "billing_period",
+                    "invoice_date",
+                    "amount",
+                    "currency"
+                  ],
+                  "missing": [],
+                  "direct_link": true
+                }
+              ]
+            }
+          ],
+          "exposure": {
+            "totals": {},
+            "uncertain_components": 1,
+            "components": [
+              {
+                "record_ids": [
+                  "R-08",
+                  "R-09"
+                ],
+                "counted_record_ids": [],
+                "excluded": {},
+                "baseline_record_id": null,
+                "settled_record_ids": [],
+                "status": "uncertain",
+                "reasons": [
+                  "Evidence cannot establish one consistent obligation"
+                ],
+                "shared_component": false
+              }
+            ]
+          },
+          "display_correlated": true
+        }
+      ],
+      "queue": [
+        {
+          "case_id": "CASE-9afe2c3e7273e342",
+          "status": "Under review",
+          "review_team": "Finance Management"
+        }
+      ],
+      "trace": {
+        "model_calls": [
+          {
+            "seconds": 1.67,
+            "response": [
+              {
+                "text": "",
+                "tool_calls": [
+                  {
+                    "name": "invoice_review",
+                    "args": {
+                      "operation": "supplier",
+                      "target": "SUP-2",
+                      "target_kind": "supplier_id"
+                    },
+                    "id": "call_peycdv1m",
+                    "type": "tool_call"
+                  }
+                ],
+                "usage": {
+                  "input_tokens": 364,
+                  "output_tokens": 36,
+                  "total_tokens": 400,
+                  "input_token_details": {
+                    "cache_read": 341
+                  },
+                  "output_token_details": {}
+                }
+              }
+            ]
+          },
+          {
+            "seconds": 0.923,
+            "response": [
+              {
+                "text": "{\n  \"outcome\": \"tool_result\",\n  \"record_ids\": [\"R-08\", \"R-09\"]\n}",
+                "tool_calls": [],
+                "usage": {
+                  "input_tokens": 226,
+                  "output_tokens": 28,
+                  "total_tokens": 254,
+                  "input_token_details": {
+                    "cache_read": 225
+                  },
+                  "output_token_details": {}
+                }
+              }
+            ]
+          }
+        ],
+        "provider_calls": [
+          {
+            "seconds": 1.666,
+            "tool_names": [
+              "invoice_review"
+            ],
+            "local_model": "qwen3:1.7b",
+            "reasoning_effort": "none",
+            "response_format": null
+          },
+          {
+            "seconds": 0.92,
+            "tool_names": [],
+            "local_model": "qwen3:1.7b",
+            "reasoning_effort": "none",
+            "response_format": {
+              "type": "json_schema",
+              "json_schema": {
+                "name": "invoice_evidence_answer",
+                "strict": true,
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "outcome": {
+                      "type": "string",
+                      "enum": [
+                        "tool_result"
+                      ]
+                    },
+                    "record_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "R-08",
+                          "R-09"
+                        ]
+                      },
+                      "minItems": 1
+                    }
+                  },
+                  "required": [
+                    "outcome",
+                    "record_ids"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        ],
+        "tool_result_count": 1,
+        "terminal": "grounding_passed"
+      }
+    }
+  ],
+  "model": "qwen3:1.7b",
+  "mode": "live local Ollama in Chrome",
+  "deterministic_mode_used": false,
+  "cloud_mode_used": false,
+  "same_build": true,
+  "product_sha256": {
+    "resources/agent-config.yaml": "2ee257e82a70545d5ad21445284f7f7bb626fb2421ca4ced16e25f211b26a2a0",
+    "resources/fixtures/invoices.json": "105182b6ebb0727ce77b058c47d886d10d605706c5e935d19ad28e06e20597db",
+    "app_agents/lambdas/invoice_review.py": "49710484fbedbab4ff06c946ff5db6b3ff783fb09c42d4a77d2b7bc020d846ae",
+    "services/app.py": "d52b495ac93daaf371d746885e74f5ac4c8d29d410d4b88a31359512d075348b",
+    "services/invoices.py": "98deaf7abc79bf93315043a5e37d207aa59daba34934566df03a09a205f481c2",
+    "services/review_queue.py": "907918da6cb9425821cbde09633672f3142b62f1d65f8b2ca8bf45a287cec7cf",
+    "services/static/app.js": "eb7fa76536659dc39829bd92e3c7205b426dce1a2789fc7970429049846e7e61",
+    "pyproject.toml": "956512353f7ec41f01647405c40d4d893b7adf4b89b247bda9bf786cb2543643",
+    "poetry.lock": "8ad6914d7162c2570c902bd0116c07f77215eca76636859a01773348b0448c51"
+  }
+}

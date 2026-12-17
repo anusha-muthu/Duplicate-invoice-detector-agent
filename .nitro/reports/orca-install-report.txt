@@ -1,0 +1,7 @@
+ORCA installation summary
+Installed: 1
+Partial: 0
+Failed: 0
+
+nitro-for-agents: installed
+  installed skills: iat-agent-pattern-selection, iat-agent-sdk-checkpoints-and-context, iat-agent-sdk-conditional-routing, iat-agent-sdk-config-authoring, iat-agent-sdk-config-debug-and-review, iat-agent-sdk-from-agentspec, iat-agent-sdk-from-langgraph, iat-agent-sdk-from-wayflow, iat-agent-sdk-graph-state-modeling, iat-agent-sdk-graph-topology-design, iat-agent-service-project-init, iat-rag-ingestion-sdk-environment-setup, iat-rag-ingestion-sdk-pipeline-authoring, iat-rag-retrieval-sdk-authoring, iat-service-sdk-app-wiring, iat-service-sdk-new-service, iat-service-sdk-request-logging, iat-service-sdk-router-development, iat-service-sdk-scope-validation, iat-service-sdk-testing, iat-toolkitdocs-setup

@@ -1,0 +1,134 @@
+name: nitro-for-agent-flow
+version: 1
+description: Nitro for Agent workflow for planning, tasking, build, and validation using OpenSpec-compatible artifacts.
+
+artifacts:
+  - id: interview
+    generates: interview.md
+    description: Clarification record for blocking questions, answers, decisions, and recommended defaults.
+    template: interview.md
+    requires: []
+
+  - id: proposal
+    generates: proposal.md
+    description: Product intent, requirements, constraints, and acceptance criteria.
+    template: proposal.md
+    requires:
+      - interview
+
+  - id: proposal-approval
+    generates: approvals/proposal.md
+    description: Explicit human approval for proposal.md.
+    template: approval.md
+    requires:
+      - proposal
+
+  - id: specs
+    generates: specs/nitro-for-agent-flows/spec.md
+    description: OpenSpec-compatible behavior delta spec.
+    template: spec.md
+    requires:
+      - proposal-approval
+
+  - id: design
+    generates: design.md
+    description: Technical design, tradeoffs, risks, validation strategy, preliminary Agent SDK graph configuration, and mermaid diagram.
+    template: design.md
+    requires:
+      - proposal-approval
+      - specs
+
+  - id: design-approval
+    generates: approvals/design.md
+    description: Explicit human approval for design.md.
+    template: approval.md
+    requires:
+      - design
+
+  - id: tasks
+    generates: tasks.md
+    description: Human-readable ordered implementation checklist.
+    template: tasks.md
+    requires:
+      - design-approval
+
+  - id: task-contracts
+    generates: task_contracts/*.json
+    description: Machine-readable executable task contracts.
+    template: task-contract.md
+    requires:
+      - tasks
+
+  - id: task-graph
+    generates: task_graph.json
+    description: Deterministic generated graph from tasks.md and task_contracts/*.json.
+    template: task-graph.json
+    requires:
+      - task-contracts
+
+  - id: coverage-report
+    generates: coverage_report.md
+    description: Coverage report mapping proposal, spec, and design requirements to tasks.
+    template: coverage-report.md
+    requires:
+      - task-graph
+
+  - id: evaluation-plan
+    generates: evaluation_plan.md
+    description: Required Evaluation planning artifact mapping requirements, golden cases, rubrics, runtime checks, and file/artifact checks; only Evaluation execution is optional.
+    template: evaluation-plan.md
+    requires:
+      - coverage-report
+
+  - id: task-approval
+    generates: approvals/task-breakdown.md
+    description: Explicit human approval for tasks, contracts, coverage, and evaluation plan before Build.
+    template: approval.md
+    requires:
+      - evaluation-plan
+
+  - id: build
+    generates: build/progress_log.md
+    description: Build execution log and implementation evidence.
+    template: build.md
+    requires:
+      - task-approval
+
+  - id: build-result
+    generates: build/build_result.json
+    description: Structured Build results for completed, failed, or blocked task graph nodes.
+    template: build-result.json
+    requires:
+      - build
+
+  - id: validation
+    generates: validation/validation_report.md
+    description: Validation report against proposal, specs, design, tasks, contracts, and build evidence.
+    template: validation.md
+    requires:
+      - build-result
+
+  - id: validation-approval
+    generates: approvals/validation.md
+    description: Explicit human approval for validation before archive.
+    template: approval.md
+    requires:
+      - validation
+
+  - id: evaluation
+    generates: validation/evaluation_report.md
+    description: Optional post-Validation Evaluation report for real payloads, rubric checks, runtime checks, and file/artifact checks.
+    template: evaluation.md
+    requires:
+      - validation-approval
+
+  - id: evaluation-result
+    generates: validation/evaluation_result.json
+    description: Machine-readable optional post-Validation Evaluation result.
+    requires:
+      - evaluation
+
+apply:
+  requires:
+    - task-approval
+  tracks: tasks.md

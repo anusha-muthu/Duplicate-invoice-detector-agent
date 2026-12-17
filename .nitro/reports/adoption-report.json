@@ -1,0 +1,289 @@
+{
+  "actions": [
+    {
+      "action": "unchanged",
+      "path": ".agents/skills/nitro-for-agent-adopt/SKILL.md",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": ".agents/skills/nitro-for-agent-adopt/scripts/run.py",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": ".agents/skills/nitro-for-agent-build/SKILL.md",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": ".agents/skills/nitro-for-agent-build/scripts/validate-build-evidence.py",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": ".agents/skills/nitro-for-agent-design/SKILL.md",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": ".agents/skills/nitro-for-agent-evaluate/SKILL.md",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": ".agents/skills/nitro-for-agent-interview/SKILL.md",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": ".agents/skills/nitro-for-agent-tasks/SKILL.md",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": ".agents/skills/nitro-for-agent-validate/SKILL.md",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": ".agents/skills/nitro-for-agent-workflow/SKILL.md",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": ".agents/skills/nitro-for-agent-workflow/references/artifact-contracts.md",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": ".agents/skills/nitro-for-agent-workflow/references/change-workspace.md",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": ".agents/skills/nitro-for-agent-workflow/references/ste-inspired-communication.md",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": ".agents/skills/nitro-for-agent-workflow/references/workflow-rules.md",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": ".agents/skills/nitro-for-agent-workflow/scripts/check-environment.py",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": ".agents/skills/nitro-for-agent-workflow/scripts/generate-task-graph.py",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": ".agents/skills/nitro-for-agent-workflow/scripts/init-change.py",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": ".agents/skills/nitro-for-agent-workflow/scripts/lint-instructions.py",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": ".agents/skills/nitro-for-agent-workflow/scripts/validate-change.py",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": ".agents/skills/nitro-for-agent-workflow/scripts/validate-task-graph.py",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": ".codex/agents/nitro_for_agent_builder.toml",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": ".codex/agents/nitro_for_agent_designer.toml",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": ".codex/agents/nitro_for_agent_evaluator.toml",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": ".codex/agents/nitro_for_agent_interviewer.toml",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": ".codex/agents/nitro_for_agent_task_planner.toml",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": ".codex/agents/nitro_for_agent_validator.toml",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": ".nitro/nitro-for-agent/project-state.schema.json",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": "openspec/README.md",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": "openspec/config.yaml",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": "openspec/schemas/nitro-for-agent-flow/schema.yaml",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": "openspec/schemas/nitro-for-agent-flow/templates/approval.md",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": "openspec/schemas/nitro-for-agent-flow/templates/assumptions.md",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": "openspec/schemas/nitro-for-agent-flow/templates/build-result.json",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": "openspec/schemas/nitro-for-agent-flow/templates/build.md",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": "openspec/schemas/nitro-for-agent-flow/templates/coverage-report.md",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": "openspec/schemas/nitro-for-agent-flow/templates/design.md",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": "openspec/schemas/nitro-for-agent-flow/templates/evaluation-plan-contract.json",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": "openspec/schemas/nitro-for-agent-flow/templates/evaluation-plan.md",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": "openspec/schemas/nitro-for-agent-flow/templates/evaluation.md",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": "openspec/schemas/nitro-for-agent-flow/templates/interview.md",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": "openspec/schemas/nitro-for-agent-flow/templates/proposal.md",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": "openspec/schemas/nitro-for-agent-flow/templates/spec.md",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": "openspec/schemas/nitro-for-agent-flow/templates/task-contract.md",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": "openspec/schemas/nitro-for-agent-flow/templates/task-graph.json",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": "openspec/schemas/nitro-for-agent-flow/templates/tasks.md",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": "openspec/schemas/nitro-for-agent-flow/templates/unresolved_questions.md",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": "openspec/schemas/nitro-for-agent-flow/templates/validation.md",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": "openspec/specs/nitro-for-agent-flows/spec.md",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": "requirements-template.md",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": "AGENTS.md",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": ".codex/config.toml",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "update",
+      "path": ".nitro/nitro-for-agent/project-state.json",
+      "reason": "managed_state"
+    }
+  ],
+  "harnessVersion": "1.1.2",
+  "layout": {
+    "agentRoot": "app_agents",
+    "resourceRoot": "resources",
+    "serviceRoot": "services",
+    "testRoot": "tests"
+  },
+  "nextAction": "Start the first change with the Nitro for Agent workflow.",
+  "operation": "refresh",
+  "readiness": "ready",
+  "schemaVersion": 1,
+  "sharedSections": [
+    {
+      "action": "unchanged",
+      "path": "AGENTS.md",
+      "reason": "target_matches_desired"
+    },
+    {
+      "action": "unchanged",
+      "path": ".codex/config.toml",
+      "reason": "target_matches_desired"
+    }
+  ],
+  "status": "applied",
+  "verification": "passed"
+}

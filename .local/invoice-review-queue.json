@@ -1,0 +1,976 @@
+{
+  "CASE-c92e542106ae0a5b": {
+    "case_id": "CASE-c92e542106ae0a5b",
+    "status": "Confirmed duplicate",
+    "review_team": "Finance Management",
+    "revision": 1,
+    "audit": [
+      {
+        "case_id": "CASE-c92e542106ae0a5b",
+        "prior_status": "Pending management review",
+        "status": "Confirmed duplicate",
+        "note": "",
+        "timestamp": "2026-12-17T08:31:53+00:00"
+      }
+    ],
+    "snapshot_id": "fictional-invoices-v1",
+    "evidence": {
+      "rule": "repeated_identifier",
+      "identifier": "a-101",
+      "classification": "Duplicate detected — pending management review",
+      "confidence": "high",
+      "records": [
+        {
+          "record_id": "R-01",
+          "invoice_id": "A-101",
+          "invoice_number": "AW-101",
+          "supplier_id": "SUP-1",
+          "supplier_name": "Aster Works",
+          "invoice_date": "2026-01-05",
+          "billing_period": "2026-01",
+          "amount": "100.00",
+          "currency": "USD",
+          "status": "unpaid"
+        },
+        {
+          "record_id": "R-02",
+          "invoice_id": " a-101 ",
+          "invoice_number": "AW 101",
+          "supplier_id": "SUP-1",
+          "supplier_name": "Aster Works",
+          "invoice_date": "2026-01-05",
+          "billing_period": "2026-01",
+          "amount": "100.00",
+          "currency": "USD",
+          "status": "unpaid"
+        }
+      ],
+      "links": [
+        [
+          "R-01",
+          "R-02"
+        ]
+      ],
+      "comparisons": [
+        {
+          "records": [
+            "R-01",
+            "R-02"
+          ],
+          "date_basis": "billing_period",
+          "matched": [
+            "invoice_identifier",
+            "invoice_number",
+            "supplier",
+            "billing_period",
+            "invoice_date",
+            "amount",
+            "currency"
+          ],
+          "differing": [],
+          "missing": [],
+          "direct_link": true
+        }
+      ],
+      "exposure": {
+        "totals": {
+          "USD": "200.00"
+        },
+        "uncertain_components": 0,
+        "components": [
+          {
+            "record_ids": [
+              "R-01",
+              "R-02"
+            ],
+            "counted_record_ids": [
+              "R-01",
+              "R-02"
+            ],
+            "excluded": {},
+            "baseline_record_id": null,
+            "settled_record_ids": [],
+            "status": "estimated",
+            "currency": "USD",
+            "amount": "200.00",
+            "shared_component": true,
+            "attributed_elsewhere": []
+          }
+        ]
+      }
+    }
+  },
+  "CASE-9afe2c3e7273e342": {
+    "case_id": "CASE-9afe2c3e7273e342",
+    "status": "Misclassified by the agent",
+    "review_team": "Finance Management",
+    "revision": 1,
+    "audit": [
+      {
+        "case_id": "CASE-9afe2c3e7273e342",
+        "prior_status": "Pending management review",
+        "status": "Misclassified by the agent",
+        "note": "",
+        "timestamp": "2026-12-17T09:58:52+00:00"
+      }
+    ],
+    "snapshot_id": "fictional-invoices-v1",
+    "evidence": {
+      "rule": "repeated_identifier",
+      "identifier": "c-401",
+      "classification": "Duplicate detected — pending management review",
+      "confidence": "low",
+      "records": [
+        {
+          "record_id": "R-08",
+          "invoice_id": "C-401",
+          "invoice_number": "DOC-08",
+          "supplier_id": "SUP-2",
+          "supplier_name": "Quill Supply",
+          "invoice_date": "2026-04-08",
+          "billing_period": "2026-04",
+          "amount": "180.00",
+          "currency": "EUR",
+          "status": "unpaid"
+        },
+        {
+          "record_id": "R-09",
+          "invoice_id": "c-401",
+          "invoice_number": "DOC-09",
+          "supplier_id": "SUP-3",
+          "supplier_name": "Quill Supply",
+          "invoice_date": "2026-05-12",
+          "billing_period": "2026-05",
+          "amount": "200.00",
+          "currency": "USD",
+          "status": "unpaid"
+        }
+      ],
+      "links": [
+        [
+          "R-08",
+          "R-09"
+        ]
+      ],
+      "comparisons": [
+        {
+          "records": [
+            "R-08",
+            "R-09"
+          ],
+          "date_basis": "billing_period",
+          "matched": [
+            "invoice_identifier"
+          ],
+          "differing": [
+            "invoice_number",
+            "supplier",
+            "billing_period",
+            "invoice_date",
+            "amount",
+            "currency"
+          ],
+          "missing": [],
+          "direct_link": true
+        }
+      ],
+      "exposure": {
+        "totals": {},
+        "uncertain_components": 1,
+        "components": [
+          {
+            "record_ids": [
+              "R-08",
+              "R-09"
+            ],
+            "counted_record_ids": [],
+            "excluded": {},
+            "baseline_record_id": null,
+            "settled_record_ids": [],
+            "status": "uncertain",
+            "reasons": [
+              "Evidence cannot establish one consistent obligation"
+            ],
+            "shared_component": false
+          }
+        ]
+      }
+    }
+  },
+  "CASE-29fb5551a4a75107": {
+    "case_id": "CASE-29fb5551a4a75107",
+    "status": "Pending management review",
+    "review_team": "Finance Management",
+    "revision": 0,
+    "audit": [],
+    "snapshot_id": "fictional-invoices-v1",
+    "evidence": {
+      "rule": "repeated_identifier",
+      "identifier": "vs950",
+      "classification": "Duplicate detected — pending management review",
+      "confidence": "high",
+      "records": [
+        {
+          "record_id": "R-10",
+          "invoice_id": null,
+          "invoice_number": "VS-950",
+          "supplier_id": "SUP-4",
+          "supplier_name": "Vale Studio",
+          "invoice_date": "2026-06-10",
+          "billing_period": null,
+          "amount": "120.25",
+          "currency": "EUR",
+          "status": "unpaid"
+        },
+        {
+          "record_id": "R-11",
+          "invoice_id": null,
+          "invoice_number": "vs / 950",
+          "supplier_id": "SUP-4",
+          "supplier_name": "Vale Studio",
+          "invoice_date": "2026-06-10",
+          "billing_period": null,
+          "amount": "120.25",
+          "currency": "EUR",
+          "status": "unpaid"
+        }
+      ],
+      "links": [
+        [
+          "R-10",
+          "R-11"
+        ]
+      ],
+      "comparisons": [
+        {
+          "records": [
+            "R-10",
+            "R-11"
+          ],
+          "date_basis": "invoice_date",
+          "matched": [
+            "invoice_identifier",
+            "invoice_number",
+            "supplier",
+            "invoice_date",
+            "amount",
+            "currency"
+          ],
+          "differing": [],
+          "missing": [
+            "billing_period"
+          ],
+          "direct_link": true
+        }
+      ],
+      "exposure": {
+        "totals": {
+          "EUR": "120.25"
+        },
+        "uncertain_components": 0,
+        "components": [
+          {
+            "record_ids": [
+              "R-10",
+              "R-11"
+            ],
+            "counted_record_ids": [
+              "R-11"
+            ],
+            "excluded": {},
+            "baseline_record_id": "R-10",
+            "settled_record_ids": [],
+            "status": "estimated",
+            "currency": "EUR",
+            "amount": "120.25",
+            "shared_component": false,
+            "attributed_elsewhere": []
+          }
+        ]
+      }
+    }
+  },
+  "CASE-8644f0b4fe6e37ee": {
+    "case_id": "CASE-8644f0b4fe6e37ee",
+    "status": "Pending management review",
+    "review_team": "Finance Management",
+    "revision": 0,
+    "audit": [],
+    "snapshot_id": "fictional-invoices-v1",
+    "evidence": {
+      "rule": "repeated_identifier",
+      "identifier": "d-700",
+      "classification": "Duplicate detected — pending management review",
+      "confidence": "moderate",
+      "records": [
+        {
+          "record_id": "R-12",
+          "invoice_id": "D-700",
+          "invoice_number": "DOC-12",
+          "supplier_id": "SUP-4",
+          "supplier_name": "Vale Studio",
+          "invoice_date": null,
+          "billing_period": null,
+          "amount": null,
+          "currency": "EUR",
+          "status": "unpaid"
+        },
+        {
+          "record_id": "R-13",
+          "invoice_id": "D-700",
+          "invoice_number": "DOC-13",
+          "supplier_id": "SUP-4",
+          "supplier_name": "Vale Studio",
+          "invoice_date": null,
+          "billing_period": null,
+          "amount": null,
+          "currency": "EUR",
+          "status": "unpaid"
+        }
+      ],
+      "links": [
+        [
+          "R-12",
+          "R-13"
+        ]
+      ],
+      "comparisons": [
+        {
+          "records": [
+            "R-12",
+            "R-13"
+          ],
+          "date_basis": "invoice_date",
+          "matched": [
+            "invoice_identifier",
+            "supplier",
+            "currency"
+          ],
+          "differing": [
+            "invoice_number"
+          ],
+          "missing": [
+            "billing_period",
+            "invoice_date",
+            "amount"
+          ],
+          "direct_link": true
+        }
+      ],
+      "exposure": {
+        "totals": {},
+        "uncertain_components": 1,
+        "components": [
+          {
+            "record_ids": [
+              "R-12",
+              "R-13"
+            ],
+            "counted_record_ids": [],
+            "excluded": {},
+            "baseline_record_id": null,
+            "settled_record_ids": [],
+            "status": "uncertain",
+            "reasons": [
+              "Evidence cannot establish one consistent obligation",
+              "Unknown or invalid payable amount or currency"
+            ],
+            "shared_component": false
+          }
+        ]
+      }
+    }
+  },
+  "CASE-a0902cea63a27a0d": {
+    "case_id": "CASE-a0902cea63a27a0d",
+    "status": "Pending management review",
+    "review_team": "Finance Management",
+    "revision": 0,
+    "audit": [],
+    "snapshot_id": "fictional-invoices-v1",
+    "evidence": {
+      "rule": "possible_match",
+      "identifier": null,
+      "classification": "Possible duplicate — management review required",
+      "confidence": "low",
+      "records": [
+        {
+          "record_id": "R-01",
+          "invoice_id": "A-101",
+          "invoice_number": "AW-101",
+          "supplier_id": "SUP-1",
+          "supplier_name": "Aster Works",
+          "invoice_date": "2026-01-05",
+          "billing_period": "2026-01",
+          "amount": "100.00",
+          "currency": "USD",
+          "status": "unpaid"
+        },
+        {
+          "record_id": "R-02",
+          "invoice_id": " a-101 ",
+          "invoice_number": "AW 101",
+          "supplier_id": "SUP-1",
+          "supplier_name": "Aster Works",
+          "invoice_date": "2026-01-05",
+          "billing_period": "2026-01",
+          "amount": "100.00",
+          "currency": "USD",
+          "status": "unpaid"
+        },
+        {
+          "record_id": "R-03",
+          "invoice_id": "A-102",
+          "invoice_number": "DOC-03",
+          "supplier_id": "SUP-1",
+          "supplier_name": "Aster Works",
+          "invoice_date": "2026-01-05",
+          "billing_period": "2026-01",
+          "amount": "100.00",
+          "currency": "USD",
+          "status": "paid"
+        },
+        {
+          "record_id": "R-04",
+          "invoice_id": "A-103",
+          "invoice_number": "DOC-04",
+          "supplier_id": "SUP-1",
+          "supplier_name": "Aster Works",
+          "invoice_date": "2026-01-05",
+          "billing_period": "2026-01",
+          "amount": "100.00",
+          "currency": "USD",
+          "status": "voided"
+        },
+        {
+          "record_id": "R-05",
+          "invoice_id": "A-104",
+          "invoice_number": "DOC-05",
+          "supplier_id": "SUP-1",
+          "supplier_name": "Aster Works",
+          "invoice_date": "2026-01-05",
+          "billing_period": "2026-01",
+          "amount": "100.00",
+          "currency": "USD",
+          "status": "ineligible"
+        }
+      ],
+      "links": [
+        [
+          "R-01",
+          "R-03"
+        ],
+        [
+          "R-01",
+          "R-04"
+        ],
+        [
+          "R-01",
+          "R-05"
+        ],
+        [
+          "R-02",
+          "R-03"
+        ],
+        [
+          "R-02",
+          "R-04"
+        ],
+        [
+          "R-02",
+          "R-05"
+        ],
+        [
+          "R-03",
+          "R-04"
+        ],
+        [
+          "R-03",
+          "R-05"
+        ],
+        [
+          "R-04",
+          "R-05"
+        ]
+      ],
+      "comparisons": [
+        {
+          "records": [
+            "R-01",
+            "R-02"
+          ],
+          "date_basis": "billing_period",
+          "matched": [
+            "invoice_identifier",
+            "invoice_number",
+            "supplier",
+            "billing_period",
+            "invoice_date",
+            "amount",
+            "currency"
+          ],
+          "differing": [],
+          "missing": [],
+          "direct_link": false
+        },
+        {
+          "records": [
+            "R-01",
+            "R-03"
+          ],
+          "date_basis": "billing_period",
+          "matched": [
+            "supplier",
+            "billing_period",
+            "invoice_date",
+            "amount",
+            "currency"
+          ],
+          "differing": [
+            "invoice_identifier",
+            "invoice_number"
+          ],
+          "missing": [],
+          "direct_link": true
+        },
+        {
+          "records": [
+            "R-01",
+            "R-04"
+          ],
+          "date_basis": "billing_period",
+          "matched": [
+            "supplier",
+            "billing_period",
+            "invoice_date",
+            "amount",
+            "currency"
+          ],
+          "differing": [
+            "invoice_identifier",
+            "invoice_number"
+          ],
+          "missing": [],
+          "direct_link": true
+        },
+        {
+          "records": [
+            "R-01",
+            "R-05"
+          ],
+          "date_basis": "billing_period",
+          "matched": [
+            "supplier",
+            "billing_period",
+            "invoice_date",
+            "amount",
+            "currency"
+          ],
+          "differing": [
+            "invoice_identifier",
+            "invoice_number"
+          ],
+          "missing": [],
+          "direct_link": true
+        },
+        {
+          "records": [
+            "R-02",
+            "R-03"
+          ],
+          "date_basis": "billing_period",
+          "matched": [
+            "supplier",
+            "billing_period",
+            "invoice_date",
+            "amount",
+            "currency"
+          ],
+          "differing": [
+            "invoice_identifier",
+            "invoice_number"
+          ],
+          "missing": [],
+          "direct_link": true
+        },
+        {
+          "records": [
+            "R-02",
+            "R-04"
+          ],
+          "date_basis": "billing_period",
+          "matched": [
+            "supplier",
+            "billing_period",
+            "invoice_date",
+            "amount",
+            "currency"
+          ],
+          "differing": [
+            "invoice_identifier",
+            "invoice_number"
+          ],
+          "missing": [],
+          "direct_link": true
+        },
+        {
+          "records": [
+            "R-02",
+            "R-05"
+          ],
+          "date_basis": "billing_period",
+          "matched": [
+            "supplier",
+            "billing_period",
+            "invoice_date",
+            "amount",
+            "currency"
+          ],
+          "differing": [
+            "invoice_identifier",
+            "invoice_number"
+          ],
+          "missing": [],
+          "direct_link": true
+        },
+        {
+          "records": [
+            "R-03",
+            "R-04"
+          ],
+          "date_basis": "billing_period",
+          "matched": [
+            "supplier",
+            "billing_period",
+            "invoice_date",
+            "amount",
+            "currency"
+          ],
+          "differing": [
+            "invoice_identifier",
+            "invoice_number"
+          ],
+          "missing": [],
+          "direct_link": true
+        },
+        {
+          "records": [
+            "R-03",
+            "R-05"
+          ],
+          "date_basis": "billing_period",
+          "matched": [
+            "supplier",
+            "billing_period",
+            "invoice_date",
+            "amount",
+            "currency"
+          ],
+          "differing": [
+            "invoice_identifier",
+            "invoice_number"
+          ],
+          "missing": [],
+          "direct_link": true
+        },
+        {
+          "records": [
+            "R-04",
+            "R-05"
+          ],
+          "date_basis": "billing_period",
+          "matched": [
+            "supplier",
+            "billing_period",
+            "invoice_date",
+            "amount",
+            "currency"
+          ],
+          "differing": [
+            "invoice_identifier",
+            "invoice_number"
+          ],
+          "missing": [],
+          "direct_link": true
+        }
+      ],
+      "exposure": {
+        "totals": {
+          "USD": "0"
+        },
+        "uncertain_components": 0,
+        "components": [
+          {
+            "record_ids": [
+              "R-01",
+              "R-02",
+              "R-03",
+              "R-04",
+              "R-05"
+            ],
+            "counted_record_ids": [],
+            "excluded": {
+              "R-04": "voided",
+              "R-05": "ineligible",
+              "R-03": "paid"
+            },
+            "baseline_record_id": null,
+            "settled_record_ids": [
+              "R-03"
+            ],
+            "status": "estimated",
+            "currency": "USD",
+            "amount": "0",
+            "shared_component": false,
+            "attributed_elsewhere": [
+              "R-01",
+              "R-02"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "CASE-1845cbb46450d442": {
+    "case_id": "CASE-1845cbb46450d442",
+    "status": "Pending management review",
+    "review_team": "Finance Management",
+    "revision": 0,
+    "audit": [],
+    "snapshot_id": "fictional-invoices-v1",
+    "evidence": {
+      "rule": "possible_match",
+      "identifier": null,
+      "classification": "Possible duplicate — management review required",
+      "confidence": "low",
+      "records": [
+        {
+          "record_id": "R-14",
+          "invoice_id": "E-101",
+          "invoice_number": "DOC-14",
+          "supplier_id": "SUP-5",
+          "supplier_name": "Fable Metals",
+          "invoice_date": "2026-07-10",
+          "billing_period": "2026-07",
+          "amount": "50.00",
+          "currency": "USD",
+          "status": "unpaid"
+        },
+        {
+          "record_id": "R-15",
+          "invoice_id": "E-102",
+          "invoice_number": "DOC-15",
+          "supplier_id": "SUP-5",
+          "supplier_name": "Fable Metals",
+          "invoice_date": "2026-07-10",
+          "billing_period": null,
+          "amount": "50.00",
+          "currency": "USD",
+          "status": "unpaid"
+        },
+        {
+          "record_id": "R-16",
+          "invoice_id": "E-103",
+          "invoice_number": "DOC-16",
+          "supplier_id": "SUP-5",
+          "supplier_name": "Fable Metals",
+          "invoice_date": "2026-07-10",
+          "billing_period": "2026-08",
+          "amount": "50.00",
+          "currency": "USD",
+          "status": "unpaid"
+        }
+      ],
+      "links": [
+        [
+          "R-14",
+          "R-15"
+        ],
+        [
+          "R-15",
+          "R-16"
+        ]
+      ],
+      "comparisons": [
+        {
+          "records": [
+            "R-14",
+            "R-15"
+          ],
+          "date_basis": "invoice_date",
+          "matched": [
+            "supplier",
+            "invoice_date",
+            "amount",
+            "currency"
+          ],
+          "differing": [
+            "invoice_identifier",
+            "invoice_number"
+          ],
+          "missing": [
+            "billing_period"
+          ],
+          "direct_link": true
+        },
+        {
+          "records": [
+            "R-14",
+            "R-16"
+          ],
+          "date_basis": "billing_period",
+          "matched": [
+            "supplier",
+            "invoice_date",
+            "amount",
+            "currency"
+          ],
+          "differing": [
+            "invoice_identifier",
+            "invoice_number",
+            "billing_period"
+          ],
+          "missing": [],
+          "direct_link": false
+        },
+        {
+          "records": [
+            "R-15",
+            "R-16"
+          ],
+          "date_basis": "invoice_date",
+          "matched": [
+            "supplier",
+            "invoice_date",
+            "amount",
+            "currency"
+          ],
+          "differing": [
+            "invoice_identifier",
+            "invoice_number"
+          ],
+          "missing": [
+            "billing_period"
+          ],
+          "direct_link": true
+        }
+      ],
+      "exposure": {
+        "totals": {},
+        "uncertain_components": 1,
+        "components": [
+          {
+            "record_ids": [
+              "R-14",
+              "R-15",
+              "R-16"
+            ],
+            "counted_record_ids": [],
+            "excluded": {},
+            "baseline_record_id": null,
+            "settled_record_ids": [],
+            "status": "uncertain",
+            "reasons": [
+              "Evidence cannot establish one consistent obligation"
+            ],
+            "shared_component": false
+          }
+        ]
+      }
+    }
+  },
+  "CASE-e82d5beb1a97a2f6": {
+    "case_id": "CASE-e82d5beb1a97a2f6",
+    "status": "Pending management review",
+    "review_team": "Finance Management",
+    "revision": 0,
+    "audit": [],
+    "snapshot_id": "fictional-invoices-v1",
+    "evidence": {
+      "rule": "possible_match",
+      "identifier": null,
+      "classification": "Possible duplicate — management review required",
+      "confidence": "moderate",
+      "records": [
+        {
+          "record_id": "R-14",
+          "invoice_id": "E-101",
+          "invoice_number": "DOC-14",
+          "supplier_id": "SUP-5",
+          "supplier_name": "Fable Metals",
+          "invoice_date": "2026-07-10",
+          "billing_period": "2026-07",
+          "amount": "50.00",
+          "currency": "USD",
+          "status": "unpaid"
+        },
+        {
+          "record_id": "R-15",
+          "invoice_id": "E-102",
+          "invoice_number": "DOC-15",
+          "supplier_id": "SUP-5",
+          "supplier_name": "Fable Metals",
+          "invoice_date": "2026-07-10",
+          "billing_period": null,
+          "amount": "50.00",
+          "currency": "USD",
+          "status": "unpaid"
+        }
+      ],
+      "links": [
+        [
+          "R-14",
+          "R-15"
+        ]
+      ],
+      "comparisons": [
+        {
+          "records": [
+            "R-14",
+            "R-15"
+          ],
+          "date_basis": "invoice_date",
+          "matched": [
+            "supplier",
+            "invoice_date",
+            "amount",
+            "currency"
+          ],
+          "differing": [
+            "invoice_identifier",
+            "invoice_number"
+          ],
+          "missing": [
+            "billing_period"
+          ],
+          "direct_link": true
+        }
+      ],
+      "exposure": {
+        "totals": {
+          "USD": "50.00"
+        },
+        "uncertain_components": 0,
+        "components": [
+          {
+            "record_ids": [
+              "R-14",
+              "R-15"
+            ],
+            "counted_record_ids": [
+              "R-15"
+            ],
+            "excluded": {},
+            "baseline_record_id": "R-14",
+            "settled_record_ids": [],
+            "status": "estimated",
+            "currency": "USD",
+            "amount": "50.00",
+            "shared_component": false,
+            "attributed_elsewhere": []
+          }
+        ]
+      }
+    }
+  }
+}

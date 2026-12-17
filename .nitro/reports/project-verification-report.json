@@ -1,0 +1,18 @@
+{
+  "harnessVersion": "1.1.2",
+  "layout": {
+    "agentRoot": "app_agents",
+    "resourceRoot": "resources",
+    "serviceRoot": "services",
+    "testRoot": "tests"
+  },
+  "next_step": "Start or resume work with $nitro-for-agent-workflow.",
+  "origin": "adopted",
+  "platform": {
+    "platform": "wsl2",
+    "projectLocation": "linux-filesystem",
+    "status": "supported"
+  },
+  "status": "passed",
+  "verification": "nitro-for-agent managed project verification"
+}

@@ -1,0 +1,33 @@
+{
+  "task_id": "task_001",
+  "title": "Implement fictional invoice data, matching, and exposure",
+  "objective": "Create the versioned fixture and pure invoice search and evidence rules.",
+  "inputs": [
+    "proposal.md",
+    "design.md",
+    "specs/nitro-for-agent-flows/spec.md",
+    "approvals/design.md"
+  ],
+  "outputs": [
+    "resources/fixtures/invoices.json",
+    "services/invoices.py",
+    "tests/test_invoices.py"
+  ],
+  "dependencies": [],
+  "source_refs": [
+    "proposal.md#Functional Requirements",
+    "design.md#Data And State",
+    "specs/nitro-for-agent-flows/spec.md#Local Invoice Review"
+  ],
+  "iat_skills": [],
+  "acceptance_checks": [
+    "Full scan and lookups by each identifier type return only related records and cases. Distinguish missing, empty and ambiguous results and preserve raw fixture values and snapshot ID.",
+    "Repeated IDs take precedence for their case type even with conflicting fields. Use safe normalization and invoice-number fallback, exact supplier/date-or-period/amount/currency evidence for differing IDs, and preserve direct links, missing fields, conflict explanations and confidence.",
+    "Prove recurring amounts alone do not qualify, zero tolerances, missing fields and supplier name collisions. Include clean, conflicting, linked, overlapping, recurring and paid/voided/ineligible examples in the fictional fixture.",
+    "Use Decimal amounts and show counts and additional unpaid exposure by currency with reasons for uncertainty. Cover paid settlement, legitimate baseline, exclusions, overlapping evidence deduplication and uncertain conflicting obligations."
+  ],
+  "validation_commands": [
+    "poetry run python -m unittest discover -s tests -p test_invoices.py"
+  ],
+  "notes": "Use existing Python standard-library tooling for pure tests."
+}

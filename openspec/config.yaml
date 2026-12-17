@@ -1,0 +1,96 @@
+schema: nitro-for-agent-flow
+
+context: |
+  This project uses Nitro for Agent to plan, build, and validate agentic work through OpenSpec-compatible artifacts.
+  OpenSpec CLI is optional; the Nitro for Agent workflow must work from local files alone.
+  Durable workflow state lives under openspec/changes/<change-id>/.
+
+  Required workflow rules:
+  - Ask exactly one blocking interview question at a time.
+  - Treat proposal.md, design.md, tasks.md, specs, task contracts, approvals, build artifacts, and validation artifacts as canonical state.
+  - For user-facing workflow messages, the controller follows .agents/skills/nitro-for-agent-workflow/references/ste-inspired-communication.md.
+  - Keep product implementation files at repo-root-relative paths outside openspec/; openspec/changes/<change-id>/ is workflow state only.
+  - For greenfield projects, place new Python lambda modules in app_agents/lambdas/<module>.py; do not create app_agents/lambdas.py. Preserve an existing root-level app_agents/lambdas.py in brownfield projects and follow the existing layout unless migration is explicitly requested.
+  - Treat the toolkitdocs MCP server as the first-class source of truth for current IAT docs, versions, patterns, features, and bugfixes; use installed IAT/ORCA skills as applied guidance.
+  - Before diagnosing or repairing IAT SDK behavior, configuration, runtime, or integration failures, search the current project-applicable IAT documentation's Known Issues section through toolkitdocs before selecting a fix.
+  - Consult toolkitdocs before asking technical Interview questions or writing parent-owned Spec content about IAT SDK behavior when current docs may answer the question.
+  - If IAT skills or toolkitdocs are unavailable, state the limitation and avoid inventing SDK-specific APIs.
+  - Run environment and version preflight immediately after Scope Gate and before Interview or Proposal. Greenfield projects use the latest toolkitdocs-supported IAT requirements after explicit Poetry bootstrap approval; brownfield projects preserve existing IAT constraints and lockfiles unless migration is explicitly requested.
+  - Do not start Design before proposal approval.
+  - Do not start Tasks before design approval.
+  - Do not start Build before task breakdown approval.
+  - Do not archive until validation is approved.
+
+rules:
+  interview:
+    - Record questions, answers, decisions, and deferred assumptions in interview.md.
+    - Ask one blocking question at a time with rationale, recommendation, options, and impact.
+    - Treat unknowns as blocking when they affect user-visible behavior, accepted inputs, generated outputs, tool routing, acceptance criteria, validation expectations, required integrations, HITL behavior, security, privacy, or data handling.
+    - Defer only very non-blocking unknowns that have a safe default, a recorded assumption, and a clear target resolution phase.
+
+  proposal:
+    - Capture goals, non-goals, users, requirements, constraints, success criteria, and acceptance criteria.
+    - Keep proposal.md reviewable by humans.
+    - Require explicit approval in approvals/proposal.md before design.
+
+  specs:
+    - Write behavior-first OpenSpec delta specs.
+    - Include at least one requirement and one scenario.
+
+  design:
+    - Describe architecture, implementation approach, tradeoffs, risks, and validation strategy.
+    - Use toolkitdocs as the first-class current IAT reference and IAT skills as applied guidance for Agent SDK design decisions.
+    - Design within the IAT Agent SDK scope approved in Proposal; route any requested primary-runtime change back to Proposal.
+    - Prefer the initialized IAT layout for new projects: app_agents/ for Agent SDK code, services/ for Service SDK code, and resources/ for declarative config entrypoints.
+    - Put new Python lambda modules in app_agents/lambdas/<module>.py; do not create app_agents/lambdas.py. Preserve existing brownfield lambda layouts unless migration is explicitly requested.
+    - Use resources/agent-config.yaml as the default Agent SDK config path and resources/service-config.yaml as the default Service SDK config path unless requirements or existing layout specify another location.
+    - Prefer the simplest graph topology that satisfies approved requirements; explain why added graph complexity is needed.
+    - Include preliminary ConfigCrate YAML and fenced mermaid graph markdown in design.md before design approval.
+    - State that Build must validate and refine the preliminary graph configuration before final implementation.
+    - Require explicit approval in approvals/design.md before tasks.
+
+  tasks:
+    - Keep tasks.md as the human task source of truth.
+    - Use checkbox task ids that match task_contracts/*.json.
+    - Generate task_graph.json from task contracts and keep it consistent with tasks.md before Task Breakdown approval.
+    - Use repo-root-relative implementation paths in task contract outputs, never absolute paths, openspec/, openspec/changes/, or build/artifacts/.
+    - Prefer app_agents/, services/, and resources/ for new task outputs; use resources/agent-config.yaml for Agent SDK configuration unless the approved design names another path.
+    - Use app_agents/lambdas/<module>.py for new Python lambda-module outputs; do not create app_agents/lambdas.py. Preserve existing brownfield lambda layouts unless migration is explicitly requested.
+    - Include relevant IAT skills in each task contract when SDK behavior is involved.
+    - Turn preliminary graph configuration and mermaid design artifacts into validation/refinement tasks when present.
+    - Map proposal, spec, and design requirements to task ids in coverage_report.md.
+    - Produce evaluation_plan.md with Requirement Coverage, Golden Test Cases, Rubric Checks, Runtime Checks, and File/Artifact Checks. Ground runtime/config/auth/service/tool/MCP/live-path checks in toolkitdocs when those are in scope. Evaluation planning is required before Task Breakdown approval; Evaluation execution is optional after Validation approval. Keep Evaluation lightweight by default with 1-3 golden cases unless requirements justify more.
+
+  build:
+    - Build only after approvals/task-breakdown.md exists.
+    - Use toolkitdocs and IAT skills before implementing version-sensitive SDK behavior.
+    - Before diagnosing or repairing an IAT SDK behavior, configuration, runtime, or integration failure, search the current project-applicable IAT documentation's Known Issues section through toolkitdocs before selecting a fix.
+    - Treat preliminary Agent SDK configuration in design.md as draft input that must be validated and refined.
+    - Write product implementation files outside openspec/ and use build/artifacts/ only for evidence, reports, logs, and temporary validation attachments.
+    - Update tasks.md and build/progress_log.md as work completes.
+    - Record each completed, failed, or blocked task in build/build_result.json.
+    - Record active blockers in build/blockers.md.
+
+  validation:
+    - Run deterministic validation checks against proposal, specs, design, tasks, contracts, and build evidence.
+    - Use toolkitdocs as the first-class current IAT reference and IAT skills as applied guidance to verify SDK correctness.
+    - Before diagnosing or repairing an IAT SDK behavior, configuration, runtime, or integration failure, search the current project-applicable IAT documentation's Known Issues section through toolkitdocs before selecting a fix.
+    - Verify that preliminary graph configuration and mermaid artifacts were validated, refined, or justifiably changed during Build.
+    - Distinguish static artifact proof, mocked/unit proof, runtime-path proof, and live LLM proof when explicitly required.
+    - Read task contract iat_skills, acceptance checks, and validation_commands before deciding validation status.
+    - When approved artifacts explicitly require live model validation, require evidence that the built agent invokes the approved runtime surface and configured live path.
+    - Treat hardcoded, stubbed, or mock-only responses as validation failures when runtime or live LLM validation is in scope unless the approved artifacts explicitly define mock/demo behavior.
+    - Mark live scope in design.md and coverage_report.md with either the required or not-required Live LLM proof marker.
+    - Treat a supplied real LLM config as configuration input, not implicit approval to call the model.
+    - When live LLM proof is required, VALIDATION_PASSED requires successful non-mock evidence for the approved runtime surface.
+    - Route required revisions through validation/revision_plan.json.
+    - Require explicit approval in approvals/validation.md before archive.
+
+  evaluation:
+    - Evaluation execution is optional but highly recommended after Validation approval.
+    - Follow evaluation_plan.md for requirement coverage, golden test cases, rubric checks, runtime checks, and file/artifact checks.
+    - Use toolkitdocs for current runtime/config/auth/service/tool/MCP/live-path behavior when executing Evaluation.
+    - Ask before real OCI/config/request execution or approved live LLM/tool calls.
+    - Do not invent credentials, endpoints, model ids, business examples, expected outputs, or rubric criteria. The parent may pass non-secret values as explicit evaluation-only environment overrides and may identify credentials only by environment-variable or secret-manager reference name; never persist secret or override values. A persistent product config change routes to Build and normal Validation.
+    - A passed result requires executed golden-case IDs, redacted input/assertion/response evidence, rubric results, end_to_end_request_response_verified true, config_ready true, runtime_path_verified true, mock_or_stub false, response_nonempty true, and error_detected false.
+    - Record passed, skipped, blocked_config_input, blocked_auth, blocked_config, blocked_runtime, or failed results in validation/evaluation_result.json. Blocked or failed Evaluation requires explicit user direction to rerun, decline, revise, or accept the limitation before archive.

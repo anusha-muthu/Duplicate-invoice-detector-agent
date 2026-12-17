@@ -1,0 +1,14 @@
+{
+  "status": "REVISIONS_REQUIRED",
+  "findings": [
+    {
+      "id": "finding_001",
+      "severity": "blocking",
+      "requirement": "Explicit comparison waits for genuine evidence for the requested invoice targets",
+      "evidence": "With question Compare A-101 and C-401., the SDK ModelRequest containing only a real supplier SUP-2 tool result closes tool access, and grounded_result accepts tool_result with R-08 and R-09.",
+      "impact": "The application can present grounded supplier evidence as a completed comparison without looking up either requested invoice.",
+      "artifact": "app_agents/lambdas/invoice_review.py",
+      "change": "Enforce requested invoice target coverage for explicit comparisons regardless of observed operation types and at final acceptance. Add deterministic regressions for supplier-only, scan-only, and mixed incomplete comparison histories."
+    }
+  ]
+}

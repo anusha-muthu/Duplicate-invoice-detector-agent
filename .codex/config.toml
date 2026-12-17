@@ -1,0 +1,60 @@
+# >>> nitro-for-agent:features:v1 >>>
+[features]
+multi_agent = true
+# <<< nitro-for-agent:features:v1 <<<
+
+# >>> nitro-for-agent:mcp_servers.toolkitdocs:v1 >>>
+[mcp_servers.toolkitdocs]
+command = "toolkitdocs"
+args = ["--urls", "IAT:https://iip.oraclecorp.com/docs/iat/latest/llms.txt", "--follow-redirects"]
+startup_timeout_sec = 20
+tool_timeout_sec = 120
+enabled = true
+required = false
+# <<< nitro-for-agent:mcp_servers.toolkitdocs:v1 <<<
+
+# >>> nitro-for-agent:mcp_servers.toolkitdocs.tools.list_doc_sources:v1 >>>
+[mcp_servers.toolkitdocs.tools.list_doc_sources]
+approval_mode = "approve"
+# <<< nitro-for-agent:mcp_servers.toolkitdocs.tools.list_doc_sources:v1 <<<
+
+# >>> nitro-for-agent:mcp_servers.toolkitdocs.tools.fetch_docs:v1 >>>
+[mcp_servers.toolkitdocs.tools.fetch_docs]
+approval_mode = "approve"
+# <<< nitro-for-agent:mcp_servers.toolkitdocs.tools.fetch_docs:v1 <<<
+
+# >>> nitro-for-agent:agents.nitro_for_agent_builder:v1 >>>
+[agents.nitro_for_agent_builder]
+description = "Nitro for Agent Build helper. Executes approved task contracts and reports progress or blockers."
+config_file = "agents/nitro_for_agent_builder.toml"
+# <<< nitro-for-agent:agents.nitro_for_agent_builder:v1 <<<
+
+# >>> nitro-for-agent:agents.nitro_for_agent_designer:v1 >>>
+[agents.nitro_for_agent_designer]
+description = "Nitro for Agent Design helper. Produces design.md after proposal approval."
+config_file = "agents/nitro_for_agent_designer.toml"
+# <<< nitro-for-agent:agents.nitro_for_agent_designer:v1 <<<
+
+# >>> nitro-for-agent:agents.nitro_for_agent_evaluator:v1 >>>
+[agents.nitro_for_agent_evaluator]
+description = "Nitro for Agent Evaluation helper. Runs approved post-Validation golden cases, rubric checks, runtime checks, and artifact checks."
+config_file = "agents/nitro_for_agent_evaluator.toml"
+# <<< nitro-for-agent:agents.nitro_for_agent_evaluator:v1 <<<
+
+# >>> nitro-for-agent:agents.nitro_for_agent_interviewer:v1 >>>
+[agents.nitro_for_agent_interviewer]
+description = "Nitro for Agent Interview and Proposal helper. Asks one blocking question or updates proposal artifacts."
+config_file = "agents/nitro_for_agent_interviewer.toml"
+# <<< nitro-for-agent:agents.nitro_for_agent_interviewer:v1 <<<
+
+# >>> nitro-for-agent:agents.nitro_for_agent_task_planner:v1 >>>
+[agents.nitro_for_agent_task_planner]
+description = "Nitro for Agent Task Breakdown helper. Produces tasks.md, task contracts, and coverage report."
+config_file = "agents/nitro_for_agent_task_planner.toml"
+# <<< nitro-for-agent:agents.nitro_for_agent_task_planner:v1 <<<
+
+# >>> nitro-for-agent:agents.nitro_for_agent_validator:v1 >>>
+[agents.nitro_for_agent_validator]
+description = "Nitro for Agent Validation helper. Runs checks and writes findings or revision routing."
+config_file = "agents/nitro_for_agent_validator.toml"
+# <<< nitro-for-agent:agents.nitro_for_agent_validator:v1 <<<

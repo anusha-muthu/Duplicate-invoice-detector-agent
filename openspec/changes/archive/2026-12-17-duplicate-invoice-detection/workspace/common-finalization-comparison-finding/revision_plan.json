@@ -1,0 +1,14 @@
+{
+  "status": "REVISIONS_REQUIRED",
+  "route_to": "build",
+  "reason": "The application can present grounded supplier evidence as a completed comparison without looking up either requested invoice.",
+  "finding_ids": [
+    "finding_001"
+  ],
+  "required_updates": [
+    {
+      "artifact": "app_agents/lambdas/invoice_review.py",
+      "change": "Enforce requested invoice target coverage for explicit comparisons regardless of observed operation types and at final acceptance. Add deterministic regressions for supplier-only, scan-only, and mixed incomplete comparison histories."
+    }
+  ]
+}

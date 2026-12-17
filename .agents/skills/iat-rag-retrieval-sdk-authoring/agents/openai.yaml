@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build IAT Retrieval Applications"
+  short_description: "Build and test retrieval tools, functions, and APIs"
+  default_prompt: "Use $iat-rag-retrieval-sdk-authoring to inspect the existing knowledge-store contract and build the required retrieval integration with compatible dependencies and focused tests."

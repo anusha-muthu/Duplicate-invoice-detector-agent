@@ -1,0 +1,40 @@
+{
+  "task_id": "task_004",
+  "title": "Bind the one-tool IAT agent to local Qwen",
+  "objective": "Author and verify final ConfigCrate and thin typed invoice tool adapter.",
+  "inputs": [
+    "proposal.md",
+    "design.md",
+    "specs/nitro-for-agent-flows/spec.md",
+    "approvals/design.md"
+  ],
+  "outputs": [
+    "resources/agent-config.yaml",
+    "app_agents/lambdas/invoice_review.py",
+    "tests/test_agent_config.py"
+  ],
+  "dependencies": [
+    "task_001"
+  ],
+  "source_refs": [
+    "design.md#Preliminary Agent SDK Configuration",
+    "design.md#Graph Mermaid Diagram",
+    "design.md#Tooling And Integrations",
+    "specs/nitro-for-agent-flows/spec.md#Local Qwen and Live Proof"
+  ],
+  "iat_skills": [
+    "iat-agent-sdk-config-authoring",
+    "iat-agent-sdk-config-debug-and-review",
+    "iat-agent-sdk-graph-topology-design",
+    "iat-agent-sdk-graph-state-modeling"
+  ],
+  "acceptance_checks": [
+    "Preserve LANG_GRAPH_V2 start → invoice_agent → end, one REACT agent, exactly one read-only tool and request-local message state. Check installed schema, graph references, message reducer, labels, provider and environment interpolation; compare runtime graph and diagram when instantiation is feasible.",
+    "Use the existing BYO_LLM OpenAI-compatible client with qwen3:1.7b on Ollama's explicit loopback-only HTTP /v1 endpoint. The adapter exposes typed scan/invoice/supplier operations and returns structured data, ambiguity, absence and invalid argument outcomes.",
+    "Capture real result messages with correlation and reject missing tool output or unsupported model claims. YAML and unit verification are separate from actual model evidence."
+  ],
+  "validation_commands": [
+    "poetry run python -m unittest discover -s tests -p test_agent_config.py"
+  ],
+  "notes": "Verify SDK binding and preserve graph shape using the locked SDK and client from task_003. Consult toolkitdocs Known Issues before an SDK fix."
+}

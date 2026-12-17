@@ -1,0 +1,42 @@
+{
+  "task_id": "task_005",
+  "title": "Connect the loopback browser and review API",
+  "objective": "Wire query, clarification, tool evidence, status and reviewer actions into the local browser.",
+  "inputs": [
+    "proposal.md",
+    "design.md",
+    "specs/nitro-for-agent-flows/spec.md",
+    "approvals/design.md"
+  ],
+  "outputs": [
+    "services/app.py",
+    "services/static/index.html",
+    "services/static/app.js",
+    "services/static/styles.css",
+    "tests/test_app.py"
+  ],
+  "dependencies": [
+    "task_002",
+    "task_004"
+  ],
+  "source_refs": [
+    "proposal.md#Acceptance Criteria",
+    "design.md#Architecture",
+    "design.md#Error Handling",
+    "design.md#Data And State"
+  ],
+  "iat_skills": [
+    "iat-service-sdk-app-wiring",
+    "iat-service-sdk-testing"
+  ],
+  "acceptance_checks": [
+    "Expose the loopback browser and query flow. Handle bounded clarification and bare target follow-up, comparison requests, loading, empty and missing targets, confidence, contextual errors, and accessible keyboard/text states.",
+    "Render snapshot, grouped evidence, explanations, per-currency totals and uncertainty, queue and case detail comparisons, from validated tool and queue data. Escape untrusted text.",
+    "Only the separate reviewer action can change statuses or add notes. Upsert mock cases on accepted results. Queue and case reads remain available with Ollama down. Escalate connection, auth, tool and grounding failures with sanitized diagnostics and no automatic change of mode.",
+    "Offline tests demonstrate handling and persistence but cannot satisfy the live proof requirement."
+  ],
+  "validation_commands": [
+    "poetry run python -m unittest discover -s tests -p test_app.py"
+  ],
+  "notes": "Prefer the small same-origin ASGI surface of the approved design. Local errors never activate deterministic handling."
+}

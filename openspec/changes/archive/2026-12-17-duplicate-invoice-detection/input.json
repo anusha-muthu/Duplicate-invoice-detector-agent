@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "change_id": "duplicate-invoice-detection",
+  "created_at": "2026-12-17T03:41:10Z",
+  "initial_request": "Implement the IAT Agent SDK duplicate invoice detection demo described in duplicate_invoice_detection.md. The user approved the revised plan. Repeated identifiers always create management-review cases, even with conflicting fields. For differing identifiers, require matching supplier, date or billing period, amount, and currency, with zero date and amount tolerance. Use exact billing periods when both are present and invoice dates otherwise. Show field-level evidence and leave disposition to management. Try local Qwen tool calling and use the documented deterministic fallback if needed.\n"
+}

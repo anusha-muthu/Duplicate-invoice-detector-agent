@@ -1,0 +1,40 @@
+{
+  "task_id": "task_006",
+  "title": "Document local operation and verify the live browser path",
+  "objective": "Document the launch and evidence procedure; attempt required browser proof when WSL can reach the approved Ollama endpoint.",
+  "inputs": [
+    "proposal.md",
+    "design.md",
+    "specs/nitro-for-agent-flows/spec.md",
+    "approvals/design.md"
+  ],
+  "outputs": [
+    "README.md"
+  ],
+  "dependencies": [
+    "task_003",
+    "task_004",
+    "task_005"
+  ],
+  "source_refs": [
+    "design.md#Validation Strategy",
+    "proposal.md#Acceptance Criteria",
+    "specs/nitro-for-agent-flows/spec.md#Local Qwen and Live Proof"
+  ],
+  "iat_skills": [
+    "iat-agent-sdk-config-debug-and-review",
+    "iat-service-sdk-testing"
+  ],
+  "acceptance_checks": [
+    "Document startup, the local model and URL, fixture and queue isolation, reviewer flow, error handling, and deterministic query handling as inactive fallback only.",
+    "Successful WSL probe must identify local qwen3:1.7b. Open the real browser, submit scan, invoice lookup and supplier lookup plus ambiguity follow-up, and capture matching request IDs, resolved model, real tool-call IDs/typed arguments, returned record IDs, snapshot and grounded browser response for each required operation.",
+    "Replicate queue review and rescan through the real browser. Keep live proof pending when probe or model/tool/readout fails; capture the exact sanitized error and use blocked_auth for explicit authentication failures. No mock, direct API replacement or cloud response counts as live proof."
+  ],
+  "validation_commands": [
+    "curl --noproxy \"*\" --fail --silent --show-error --connect-timeout 4 --max-time 8 \"${DUPLICATE_INVOICE_OLLAMA_URL%/}/api/tags\"",
+    "DUPLICATE_INVOICE_OLLAMA_URL=<verified-local-http-url> poetry run uvicorn services.app:app --host 127.0.0.1 --port 8000",
+    "Browser http://127.0.0.1:8000/: run the scan, invoice and supplier operations and clarification from evaluation_plan.md; correlate actual SDK messages with displayed results.",
+    "poetry run python -m unittest discover -s tests"
+  ],
+  "notes": "WSL mirrored networking reached Ollama at http://127.0.0.1:11434, and Ollama listed qwen3:1.7b with tool support. The approved compatibility endpoint uses existing packages. Live browser checks remain pending until all required cases pass."
+}

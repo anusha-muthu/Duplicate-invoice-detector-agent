@@ -1,0 +1,7 @@
+{
+  "status": "VALIDATION_PASSED",
+  "route_to": null,
+  "reason": "Deterministic checks, compiled SDK graph, and live Chrome tool, grounding, and queue evidence satisfy the approved scope.",
+  "finding_ids": [],
+  "required_updates": []
+}

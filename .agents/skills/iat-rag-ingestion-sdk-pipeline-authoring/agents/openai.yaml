@@ -1,0 +1,6 @@
+interface:
+  display_name: "Build IAT Ingestion Pipelines"
+  short_description: "Build config-driven ingestion flows with tests and docs"
+  default_prompt: "Use $iat-rag-ingestion-sdk-pipeline-authoring to inspect the application, consult current IAT docs, establish compatible dependencies, and create or update an ingestion pipeline with async runner wiring, focused tests, validation, and run guidance."
+policy:
+  allow_implicit_invocation: true

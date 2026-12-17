@@ -1,0 +1,225 @@
+{
+  "status": "passed",
+  "mock_or_stub": false,
+  "runtime_path_verified": true,
+  "response_nonempty": true,
+  "error_detected": false,
+  "model": "qwen3:1.7b",
+  "sdk_version": "3.1.0",
+  "runtime_path": "Chrome \u2192 loopback ASGI \u2192 IAT Agent SDK \u2192 loopback Ollama Chat Completions \u2192 invoice_review \u2192 grounded browser result",
+  "evidence_files": [
+    "build/artifacts/review-rescan-repaired.md",
+    "build/artifacts/lookup-reruns.md",
+    "build/artifacts/full-scan-diagnosis.md"
+  ],
+  "requests": [
+    {
+      "scenario": "scan",
+      "request_id": "8ae01abaf26d45bc928fbe6aba274590",
+      "tool_call_id": "call_5h571qba",
+      "tool": "invoice_review",
+      "arguments": {
+        "target": "",
+        "target_kind": "",
+        "operation": "scan"
+      },
+      "snapshot_id": "fictional-invoices-v1",
+      "returned_record_ids": [
+        "R-01",
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-05",
+        "R-06",
+        "R-07",
+        "R-08",
+        "R-09",
+        "R-10",
+        "R-11",
+        "R-12",
+        "R-13",
+        "R-14",
+        "R-15",
+        "R-16"
+      ],
+      "answer": {
+        "outcome": "tool_result",
+        "record_ids": [
+          "R-01",
+          "R-02",
+          "R-03",
+          "R-04",
+          "R-05",
+          "R-08",
+          "R-09",
+          "R-10",
+          "R-11",
+          "R-12",
+          "R-13",
+          "R-14",
+          "R-15",
+          "R-16"
+        ]
+      },
+      "exposure": {
+        "EUR": "120.25",
+        "USD": "200.00"
+      },
+      "browser_status": 200,
+      "browser_elapsed_s": 42.654,
+      "trace": "build/artifacts/review-rescan-repaired.jsonl",
+      "source_revision": "repaired_scan_answer"
+    },
+    {
+      "scenario": "rescan",
+      "request_id": "da8c2d7b62514ef29c1595c5e353c422",
+      "tool_call_id": "call_c56mhnye",
+      "tool": "invoice_review",
+      "arguments": {
+        "operation": "scan",
+        "target": "",
+        "target_kind": ""
+      },
+      "snapshot_id": "fictional-invoices-v1",
+      "returned_record_ids": [
+        "R-01",
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-05",
+        "R-06",
+        "R-07",
+        "R-08",
+        "R-09",
+        "R-10",
+        "R-11",
+        "R-12",
+        "R-13",
+        "R-14",
+        "R-15",
+        "R-16"
+      ],
+      "answer": {
+        "outcome": "tool_result",
+        "record_ids": [
+          "R-01",
+          "R-02",
+          "R-03",
+          "R-04",
+          "R-05",
+          "R-08",
+          "R-09",
+          "R-10",
+          "R-11",
+          "R-12",
+          "R-13",
+          "R-14",
+          "R-15",
+          "R-16"
+        ]
+      },
+      "exposure": {
+        "EUR": "120.25",
+        "USD": "200.00"
+      },
+      "browser_status": 200,
+      "browser_elapsed_s": 36.354,
+      "trace": "build/artifacts/review-rescan-repaired.jsonl",
+      "source_revision": "repaired_scan_answer"
+    },
+    {
+      "scenario": "invoice",
+      "request_id": "6232d65b4e434817a03585a0033349e8",
+      "tool_call_id": "call_sn6oz1gx",
+      "tool": "invoice_review",
+      "arguments": {
+        "operation": "invoice",
+        "target": "C-401",
+        "target_kind": "invoice_id"
+      },
+      "snapshot_id": "fictional-invoices-v1",
+      "returned_record_ids": [
+        "R-08",
+        "R-09"
+      ],
+      "answer": {
+        "outcome": "tool_result",
+        "record_ids": [
+          "R-08",
+          "R-09"
+        ]
+      },
+      "exposure": {},
+      "browser_status": 200,
+      "browser_elapsed_s": 85.913,
+      "trace": "build/artifacts/lookup-reruns.jsonl",
+      "source_revision": "prior_live_evidence_unchanged_non_scan_answer_path"
+    },
+    {
+      "scenario": "supplier",
+      "request_id": "1eabc9ba7da745e19c67a6bfbc61c627",
+      "tool_call_id": "call_dveawbzc",
+      "tool": "invoice_review",
+      "arguments": {
+        "target": "SUP-2",
+        "target_kind": "supplier_id",
+        "operation": "supplier"
+      },
+      "snapshot_id": "fictional-invoices-v1",
+      "returned_record_ids": [
+        "R-08",
+        "R-09"
+      ],
+      "answer": {
+        "outcome": "tool_result",
+        "record_ids": [
+          "R-08",
+          "R-09"
+        ]
+      },
+      "exposure": {},
+      "browser_status": 200,
+      "browser_elapsed_s": 110.305,
+      "trace": "build/artifacts/lookup-reruns.jsonl",
+      "source_revision": "prior_live_evidence_unchanged_non_scan_answer_path"
+    },
+    {
+      "scenario": "clarification_followup",
+      "request_id": "4d5c94bfb772453ca09680166e9fab0e",
+      "tool_call_id": "call_sjkbqn2z",
+      "tool": "invoice_review",
+      "arguments": {
+        "operation": "invoice",
+        "target": "C-401",
+        "target_kind": ""
+      },
+      "snapshot_id": "fictional-invoices-v1",
+      "returned_record_ids": [
+        "R-08",
+        "R-09"
+      ],
+      "answer": {
+        "outcome": "tool_result",
+        "record_ids": [
+          "R-08",
+          "R-09"
+        ]
+      },
+      "exposure": {},
+      "browser_status": 200,
+      "browser_elapsed_s": null,
+      "trace": "build/artifacts/clarification-grounded.jsonl",
+      "source_revision": "prior_live_evidence_unchanged_non_scan_answer_path"
+    }
+  ],
+  "review_audit": {
+    "case_id": "CASE-9afe2c3e7273e342",
+    "stable_case_count": 6,
+    "review_team": "Finance Management",
+    "prior_status": "Pending management review",
+    "status": "Under review",
+    "note": "Fictional Validation review",
+    "timestamp": "2026-12-17T07:09:00+00:00",
+    "verified_after_rescan_and_reload": true
+  }
+}

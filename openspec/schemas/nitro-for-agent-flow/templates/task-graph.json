@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "change_id": "{{CHANGE_ID}}",
+  "source": {
+    "tasks": "openspec/changes/{{CHANGE_ID}}/tasks.md",
+    "task_contracts": "openspec/changes/{{CHANGE_ID}}/task_contracts/*.json"
+  },
+  "tasks": [
+    {
+      "task_id": "task_001",
+      "title": "Replace with generated task title",
+      "dependencies": [],
+      "expected_artifacts": ["path/to/expected/artifact"],
+      "evaluation_checks": ["Observable acceptance check"]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+chain_type: LANG_GRAPH_V2
+
+llms:
+  local_qwen:
+    llm_type: BYO_LLM
+    provider: openai
+    model: "qwen3:1.7b"
+    endpoint: "$DUPLICATE_INVOICE_OLLAMA_URL"
+    api_key: "ollama"
+    timeout: 90
+    max_retries: 0
+    model_kwargs:
+      temperature: 0
+      max_tokens: 768
+      reasoning_effort: "none"
+      use_responses_api: false
+      openai_proxy: ""
+
+prompts:
+  invoice_prompt:
+    prompt_type: ROLE_PROMPT
+    prompt_order: [SYSTEM, PLACEHOLDER]
+    prompt_snippets:
+      SYSTEM: >-
+        Review fictional duplicate invoices. For a general duplicate question,
+        call invoice_review with {{"operation":"scan","target":"","target_kind":""}}.
+        Look up exact invoice or supplier targets. For an explicit comparison,
+        look up each invoice. Ask which target to use before looking up
+        alternatives. Management records dispositions.
+        Return only JSON with outcome and record_ids. After a successful tool call,
+        use "tool_result" and cite returned IDs, or [] if none. Without tool results use
+        "clarify_invoice", "clarify_supplier", or "out_of_scope" and an empty list.
+      PLACEHOLDER: "{messages}"
+
+lambdas:
+  invoice_review:
+    name: invoice_review
+    description: >-
+      Read fictional invoice evidence. For operation scan use empty target and
+      target_kind. For operation invoice, map “invoice ID” to invoice_id,
+      “invoice number” to invoice_number, and “record ID” to record_id.
+      Use empty target_kind for an untyped identifier. For
+      operation supplier use an exact target and target_kind supplier_id,
+      supplier_name, or empty if unspecified.
+    lambda_class: app_agents.lambdas.invoice_review.InvoiceReview
+    lambda_schema:
+      members_annotations:
+        operation: app_agents.lambdas.invoice_review.InvoiceOperation
+        target: str
+        target_kind: str
+
+agents:
+  invoice_agent:
+    agent_type: REACT
+    llm: local_qwen
+    prompt: invoice_prompt
+    tools: [invoice_review]
+    agent_kwargs:
+      middleware:
+        - middleware_class: app_agents.lambdas.invoice_review.CompactInvoiceScan
+
+graphs:
+  duplicate_invoice_review:
+    primary:
+      start: [invoice_agent]
+      invoice_agent: [end]
+
+graph_states:
+  duplicate_invoice_review:
+    primary:
+      name: InvoiceReviewState
+      members_annotations:
+        messages: "typing.Annotated[list[langchain_core.messages.AnyMessage], langgraph.graph.message.add_messages]"

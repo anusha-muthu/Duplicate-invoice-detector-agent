@@ -1,0 +1,6 @@
+# Starter placeholder for IAT Service SDK configuration.
+# Extend this file with your service-specific settings.
+
+service:
+  name: example-service
+  version: 0.1.0

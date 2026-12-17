@@ -1,0 +1,32 @@
+{
+  "task_id": "task_002",
+  "title": "Implement mock review queue and audit history",
+  "objective": "Persist review cases and explicit management dispositions independently of the agent tool.",
+  "inputs": [
+    "proposal.md",
+    "design.md",
+    "specs/nitro-for-agent-flows/spec.md",
+    "approvals/design.md"
+  ],
+  "outputs": [
+    "services/review_queue.py",
+    "tests/test_review_queue.py"
+  ],
+  "dependencies": [
+    "task_001"
+  ],
+  "source_refs": [
+    "proposal.md#Functional Requirements",
+    "design.md#Data And State",
+    "specs/nitro-for-agent-flows/spec.md#Local Invoice Review"
+  ],
+  "iat_skills": [],
+  "acceptance_checks": [
+    "New cases use stable keys from rule and sorted IDs, retain snapshot and evidence, start Pending management review and are assigned to Finance Management. Rescans reuse keys and preserve status and audit history.",
+    "Review transitions support Under review, Confirmed duplicate and Misclassified by the agent with optional notes, UTC timestamps and prior/new status. Reject stale updates, serialize writes and atomically replace the local mock JSON without exposing it as static content."
+  ],
+  "validation_commands": [
+    "poetry run python -m unittest discover -s tests -p test_review_queue.py"
+  ],
+  "notes": "The invoice tool has no queue write access. The fixture stays read-only."
+}

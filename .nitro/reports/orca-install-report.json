@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "project_root": ".",
+  "plugins": [
+    {
+      "plugin": "nitro-for-agents",
+      "marketplace_source": "https://linux-git.oraclecorp.com/ai-development/orca.git",
+      "plugin_source": null,
+      "acquisition": "marketplace-python",
+      "status": "installed",
+      "installed_skills": [
+        "iat-agent-pattern-selection",
+        "iat-agent-sdk-checkpoints-and-context",
+        "iat-agent-sdk-conditional-routing",
+        "iat-agent-sdk-config-authoring",
+        "iat-agent-sdk-config-debug-and-review",
+        "iat-agent-sdk-from-agentspec",
+        "iat-agent-sdk-from-langgraph",
+        "iat-agent-sdk-from-wayflow",
+        "iat-agent-sdk-graph-state-modeling",
+        "iat-agent-sdk-graph-topology-design",
+        "iat-agent-service-project-init",
+        "iat-rag-ingestion-sdk-environment-setup",
+        "iat-rag-ingestion-sdk-pipeline-authoring",
+        "iat-rag-retrieval-sdk-authoring",
+        "iat-service-sdk-app-wiring",
+        "iat-service-sdk-new-service",
+        "iat-service-sdk-request-logging",
+        "iat-service-sdk-router-development",
+        "iat-service-sdk-scope-validation",
+        "iat-service-sdk-testing",
+        "iat-toolkitdocs-setup"
+      ],
+      "verified_existing_skills": [],
+      "skill_digests": {
+        "iat-agent-pattern-selection": "4db30e63f2562655473851cb6eb80e0fc6d2bfc386a6f61f780f06e8d9b78559",
+        "iat-agent-sdk-checkpoints-and-context": "f26f9f46abe5bde8d4abd99efa5029d945c31ce11b958f8dc64531501d1826c7",
+        "iat-agent-sdk-conditional-routing": "5758aaaa307d3b315357e014ae955ba6bbf043bb910fc29c89a8270eba5db4fe",
+        "iat-agent-sdk-config-authoring": "ebaf5279fd1d7e3411dcd68fdde8f2dc0fc992a9ffa717ff1e26fc27e4d760f3",
+        "iat-agent-sdk-config-debug-and-review": "d96f4ab36465ea44fda12572a6936cbba4840b02f27e9b87af09bcd4c0d71290",
+        "iat-agent-sdk-from-agentspec": "6f2b95a34390a6f8ee7fcbdfafb90972e412c71ebc59cd8cb52e9061f8de4661",
+        "iat-agent-sdk-from-langgraph": "8f8bd66b1ade03ac8b46a21b657e7fb50daf815d15dccdd32550f8270bff3402",
+        "iat-agent-sdk-from-wayflow": "46d270b4824894523eb483b8ab223c33756da31ab77812467614c9d75d00d8c6",
+        "iat-agent-sdk-graph-state-modeling": "80b23ab21c88ee4c21a3730f0bbc3447aa38546cf5484d762701ae6862e01bb9",
+        "iat-agent-sdk-graph-topology-design": "261994b2bb808c5e1045cbc13e206d0160a96865dcc40b99dabca4c044b6f8f2",
+        "iat-agent-service-project-init": "e0f682ed1ae7c7022fa95f0e5ef6449557e603bedbdf82b3429e2fed87e50cc5",
+        "iat-rag-ingestion-sdk-environment-setup": "ebad9a62bee592244d30760b26a9bdd31e50b3d0291fd4605d9663f7f4aeb43a",
+        "iat-rag-ingestion-sdk-pipeline-authoring": "473632962c586dbd1eed1640d8b9728e9affc4a0b46ae20ac09bb259f1219a94",
+        "iat-rag-retrieval-sdk-authoring": "b58f7ae7ebdb53fc1485541bd81aef8ef17eafc02e4be50dce390942adbe904a",
+        "iat-service-sdk-app-wiring": "7e27b9aedb02b18bf3f533c42b971e8cf78e4d8bc2b21c4f6c7b38106353c7e1",
+        "iat-service-sdk-new-service": "403bee06d71486fc98904000470aea592e6ec57f16da965f0829c53929e81ca3",
+        "iat-service-sdk-request-logging": "f84c047cc8b5aeef8ac1bd2bf86a20095ce0ef67f795f7a394cb5d95752957b7",
+        "iat-service-sdk-router-development": "4e9c8627c41d3cc0256cee5375272fa0d2347ace713089042ebc1157cdb1b30d",
+        "iat-service-sdk-scope-validation": "eeb0e2a35d35ce193d982f22381e3ad96d184ece77c5c7ae026b83b1f3899be9",
+        "iat-service-sdk-testing": "9e5eb7c23c733ce64ce7a8370e872661cf13bf38a46d19774b06019bf4f54b00",
+        "iat-toolkitdocs-setup": "c084b318450d700cf67fd26e998e1601e8b063961a04ea9e2ea577f0f1078cf4"
+      },
+      "acquisition_notes": [],
+      "warnings": [],
+      "errors": [],
+      "remediation": []
+    }
+  ],
+  "warnings": [],
+  "errors": [],
+  "summary": {
+    "installed": 1,
+    "partial": 0,
+    "failed": 0
+  }
+}

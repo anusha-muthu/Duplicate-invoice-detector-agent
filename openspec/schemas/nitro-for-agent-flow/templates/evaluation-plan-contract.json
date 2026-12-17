@@ -1,0 +1,26 @@
+{
+  "sections": [
+    "Requirement Coverage",
+    "Golden Test Cases",
+    "Rubric Checks",
+    "Runtime Checks",
+    "File/Artifact Checks"
+  ],
+  "fields": [
+    "Case ID:",
+    "Input fixture or payload source",
+    "Runtime injection method",
+    "Expected assertions:",
+    "Rubric threshold:",
+    "Criterion ID:",
+    "Runtime surface:",
+    "Runtime command or request procedure:",
+    "Expected response/trace evidence:",
+    "Complete request-to-response flow:",
+    "Approved config path(s):",
+    "Required non-secret runtime override environment-variable names:",
+    "Required secret references",
+    "Check ID:",
+    "Expected condition:"
+  ]
+}
